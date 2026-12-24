@@ -64,7 +64,7 @@ const Navbar = () => {
               Sign in
             </Button>
             <Button className="text-sm font-medium group">
-              Schedule Pickup
+              Schedule a pickup
             </Button>
           </div>
         </div>
@@ -103,7 +103,7 @@ const Navbar = () => {
                     Sign in
                   </Button>
                   <Button className="w-full">
-                    Schedule Pickup
+                    Schedule a pickup
                   </Button>
                 </div>
               </div>

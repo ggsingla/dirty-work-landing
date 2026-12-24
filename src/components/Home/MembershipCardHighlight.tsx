@@ -8,11 +8,11 @@ import { Check, ArrowRight } from 'lucide-react'
 import { Button } from '../ui/button'
 
 const memberBenefits = [
-  'Save $10 on every pickup',
-  'First 20lbs included in every pickup',
-  'Priority scheduling & premium support',
-  'Exclusive member-only promotions',
-  'No commitments - cancel anytime',
+  '$10 off every pickup',
+  'First 20 lbs included, every time',
+  'First dibs on pickup slots, plus priority support',
+  'Members-only offers',
+  'Cancel anytime, no guilt trip',
 ]
 
 const MembershipCardHighlight = () => {
@@ -46,13 +46,12 @@ const MembershipCardHighlight = () => {
               <span className="text-muted-foreground">/month</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Membership unlocks $10 savings on every pickup (just $25 instead of $35).
-              Save up to $30+ per month with regular service!
+              Pickups drop from $35 to $25, so membership pays for itself with your first bag each month.
             </p>
           </div>
 
           <Button size="lg" className="group">
-            Join the Club
+            Join the club
             <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>

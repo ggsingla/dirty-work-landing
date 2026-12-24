@@ -5,26 +5,26 @@ import { Card, CardContent } from '@/components/ui/card'
 
 const steps = [
   {
-    title: 'Schedule',
-    description: 'Easily schedule your laundry pickup through our app or website at your preferred time.',
+    title: 'Book it',
+    description: 'Pick a time that suits you. It takes less time than finding a matching sock.',
     image: '/steps/schedule.webp',
     alt: 'Schedule your laundry pickup'
   },
   {
-    title: 'Pickup',
-    description: 'Our professional team arrives at your doorstep to collect your laundry.',
+    title: 'Bag it',
+    description: 'Leave your bag by the door. We won\'t ask what happened to that shirt.',
     image: '/steps/pickup.webp',
     alt: 'Laundry pickup service'
   },
   {
-    title: 'Wash & Fold',
-    description: 'We carefully wash, dry, and fold your clothes using premium products and techniques.',
+    title: 'We do the dirty work',
+    description: 'Everything gets washed, dried and folded. Yes, even the fitted sheet.',
     image: '/steps/wash-and-fold.webp',
     alt: 'Professional laundry care'
   },
   {
-    title: 'Delivery',
-    description: 'Your fresh, clean, and neatly folded laundry is delivered back to you.',
+    title: 'Get it back',
+    description: 'Clean clothes at your door about 4 hours later. Putting them away is on you.',
     image: '/steps/delivery.webp',
     alt: 'Fresh laundry delivery'
   }
@@ -37,10 +37,10 @@ const HowItWorks = () => {
       {/* Section Header */}
       <div className="text-center space-y-4">
         <h2 className="text-3xl font-bold sm:text-4xl">
-          How It <span className="text-primary">Works</span>
+          How it <span className="text-primary">works</span>
         </h2>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Experience hassle-free laundry service in four simple steps. We take care of everything while you focus on what matters most.
+          Four steps. You&apos;re only needed for the first two.
         </p>
       </div>
 
@@ -89,7 +89,7 @@ const HowItWorks = () => {
 
       {/* Additional Info */}
       <div className="text-center text-muted-foreground/80 text-sm">
-        <p>All pickups and deliveries are handled by our trusted and verified team members.</p>
+        <p>Every pickup and delivery is handled by our own vetted team.</p>
       </div>
     </section >
   )

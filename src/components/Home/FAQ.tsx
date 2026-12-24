@@ -16,10 +16,10 @@ const FAQ = () => {
         {/* Section Header */}
         <div className="text-center space-y-4">
           <h2 className="text-3xl font-bold sm:text-4xl">
-            Frequently Asked <span className="text-primary">Questions</span>
+            Let&apos;s <span className="text-primary">air it out</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Find answers to common questions about our laundry service. Can&apos;t find what you&apos;re looking for? Visit our support center.
+            What people ask before handing over their laundry.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ const FAQ = () => {
             size="lg"
             className="group"
           >
-            <span>Visit Support Center</span>
+            <span>Visit the support center</span>
             <ArrowUpRightFromSquare className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Button>
         </div>

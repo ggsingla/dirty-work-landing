@@ -8,29 +8,29 @@ const BUSINESS_TYPES = [
   {
     icon: Dumbbell,
     title: "Gyms & Studios",
-    description: "Keep towels and workout gear fresh for your members. Perfect for fitness centers and yoga studios."
+    description: "Sweaty towels out, fresh towels in, ready for the next class."
   },
   {
     icon: Sparkles,
     title: "Spas & Salons",
-    description: "Premium care for your robes, towels, and linens. Maintain the luxury experience your clients expect."
+    description: "Robes and linens soft enough to keep your clients horizontal."
   },
   {
     icon: Shirt,
     title: "Cafés & Restaurants",
-    description: "Fresh, clean uniforms and linens daily. Keep your staff looking sharp and tables pristine."
+    description: "Aprons, napkins and uniforms, minus last night's marinara."
   },
   {
     icon: Leaf,
     title: "Wellness Centers",
-    description: "Eco-friendly cleaning for your therapy linens and wellness equipment covers."
+    description: "Gentle, eco-friendly cleaning for therapy linens and covers."
   }
 ]
 
 const BUSINESS_BENEFITS = [
   {
     text: "Daily pickup & delivery",
-    highlight: "Never run out of clean items"
+    highlight: "So you never run out of clean towels"
   },
   {
     text: "Flexible billing options",
@@ -38,7 +38,7 @@ const BUSINESS_BENEFITS = [
   },
   {
     text: "Same-day service",
-    highlight: "4-hour turnaround available"
+    highlight: "Back in about 4 hours"
   },
   {
     text: "Eco-friendly cleaning",
@@ -51,11 +51,10 @@ const BusinessPlan = () => {
     <section className="container py-24 space-y-12" id="business">
       <div className="text-center space-y-4">
         <h2 className="text-3xl font-bold sm:text-4xl">
-          Hassle-free laundry for your business
+          Your mess is <span className="text-primary">our business</span>
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Let us handle your laundry needs while you focus on growing your business.
-          Perfect for gyms, spas, salons, cafés, and more.
+          Towels, robes, aprons, uniforms. If your team goes through a pile of it, we&apos;ll keep it clean and coming.
         </p>
       </div>
 
@@ -81,10 +80,9 @@ const BusinessPlan = () => {
         <div className="relative p-8 lg:p-12 grid lg:grid-cols-[1fr_300px] gap-8 items-center">
           <div className="space-y-6">
             <div className="space-y-4">
-              <h3 className="text-2xl font-bold">Hassle-free laundry for your business</h3>
+              <h3 className="text-2xl font-bold">We&apos;ll take a load off</h3>
               <p className="text-muted-foreground">
-                Join local businesses that trust us with their daily laundry needs.
-                We&apos;ll create a custom plan that fits your schedule and budget.
+                Tell us what you get through in a week and we&apos;ll build a plan around your schedule and budget.
               </p>
             </div>
 
@@ -104,23 +102,23 @@ const BusinessPlan = () => {
 
             <div className="flex items-center gap-2 text-sm text-primary">
               <HandCoins className="h-4 w-4" />
-              Starting at just $99/week for small businesses
+              From $99 a week for small businesses
             </div>
           </div>
 
           <div className="space-y-6 text-center lg:text-left">
             <div className="space-y-2">
-              <div className="inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Limited Time Offer</div>
-              <p className="font-heading text-4xl font-bold">2 Weeks Free</p>
+              <div className="inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Limited-time offer</div>
+              <p className="font-heading text-4xl font-bold">2 weeks free</p>
               <p className="text-sm text-muted-foreground">For new business partners</p>
             </div>
             <div className="space-y-3">
               <Button size="lg" className="w-full gap-2 group">
-                Get Custom Quote
+                Get a quote
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
               <p className="text-xs text-muted-foreground">
-                No long-term contracts required
+                No long-term contracts
               </p>
             </div>
           </div>

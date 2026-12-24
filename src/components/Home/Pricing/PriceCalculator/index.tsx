@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import Image from 'next/image'
 import { useState } from 'react'
+import { BRAND } from '@/constant/brand'
 import { calculateExtraCharge, ILLUSTRATIONS } from '@/lib/priceCalculatorUtils'
 
 const BASE_PRICE = 35
@@ -41,9 +42,9 @@ const PriceCalculator = () => {
           {/* Right Column - Calculator */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-bold mb-3">Estimate Your Cost</h3>
+              <h3 className="text-2xl font-bold mb-3">How big is the pile?</h3>
               <p className="text-muted-foreground">
-                First 20 lbs included in pickup fee. Additional charges apply for heavier loads.
+                The first 20 lbs are included. The next 20 are $1 per lb, the 20 after that $1.50, and anything more is $2.
               </p>
             </div>
 
@@ -53,15 +54,15 @@ const PriceCalculator = () => {
                 <div className="font-heading text-5xl font-bold text-primary">{selectedWeight} lbs</div>
                 <p className="text-sm text-muted-foreground mt-2">
                   {selectedWeight <= 20
-                    ? 'Within base weight limit'
-                    : `${selectedWeight - 20} lbs over base limit`}
+                    ? 'All included in the base price'
+                    : `${selectedWeight - 20} lbs over the included 20`}
                 </p>
               </CardContent>
             </Card>
 
             {/* Weight Selector */}
             <div className="space-y-4">
-              <label className="block font-medium">Select your laundry weight:</label>
+              <label className="block font-medium">Slide to match your pile:</label>
               <div className="space-y-3">
                 <Slider
                   value={[selectedWeight]}
@@ -102,15 +103,15 @@ const PriceCalculator = () => {
             <div className="grid md:grid-cols-2 gap-4">
               <Card className="hover:border-muted-foreground/30 transition-colors">
                 <CardContent className="p-6 text-center flex flex-col gap-3 h-full">
-                  <h4 className="font-medium">Regular Price</h4>
+                  <h4 className="font-medium">One-off wash</h4>
                   <div className="font-heading text-3xl font-bold">
                     ${regularPrice.toFixed(2)}
                   </div>
                   <p className="text-sm text-muted-foreground mt-auto">
-                    One-time service
+                    No membership needed
                   </p>
                   <Button variant="outline" className="w-full group">
-                    Schedule Now
+                    Schedule a pickup
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </CardContent>
@@ -118,7 +119,7 @@ const PriceCalculator = () => {
 
               <Card className="border-primary bg-primary/5 hover:bg-primary/10 transition-colors">
                 <CardContent className="p-6 text-center space-y-3">
-                  <h4 className="font-medium">Member Price</h4>
+                  <h4 className="font-medium">{BRAND.membership}</h4>
                   <div className="font-heading text-3xl font-bold text-primary">
                     ${memberPrice.toFixed(2)}
                   </div>
@@ -127,7 +128,7 @@ const PriceCalculator = () => {
                     Save $10 per pickup
                   </p>
                   <Button className="w-full group">
-                    Join & Save
+                    Join the club
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </CardContent>

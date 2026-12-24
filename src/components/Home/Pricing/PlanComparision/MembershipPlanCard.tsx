@@ -9,13 +9,13 @@ import React from 'react'
 
 const membershipFeatures = [
   { text: 'Same-day service', available: true },
-  { text: '4-hour turnaround', available: true },
+  { text: 'Back in about 4 hours', available: true },
   { text: 'Free pickup & delivery', available: true },
-  { text: 'First 20lbs included', available: true },
-  { text: 'Base price $25/pickup', available: true },
-  { text: 'Discounted rate ($10 off)', available: true },
-  { text: 'Priority scheduling', available: true },
-  { text: 'Premium customer support', available: true },
+  { text: 'First 20 lbs included', available: true },
+  { text: '$25 per pickup', available: true },
+  { text: '$10 off every pickup', available: true },
+  { text: 'First dibs on pickup slots', available: true },
+  { text: 'Priority support', available: true },
 ]
 
 const MembershipPlanCard: React.FC = () => (
@@ -23,7 +23,7 @@ const MembershipPlanCard: React.FC = () => (
     <CardHeader className="space-y-4 flex-1">
       <div>
         <h3 className="text-2xl font-bold text-primary">{BRAND.membership}</h3>
-        <p className="mt-2 inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Save up to $40 per month</p>
+        <p className="mt-2 inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Pays for itself with one pickup a month</p>
       </div>
       <div className="flex items-baseline gap-1">
         <span className="font-heading text-4xl md:text-5xl font-bold">$25</span>
@@ -31,7 +31,7 @@ const MembershipPlanCard: React.FC = () => (
         <span className="text-sm ml-2 text-primary font-medium font-sans">+ $9.99/month</span>
       </div>
       <Button className="w-full group">
-        Join the Club
+        Join the club
         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
       </Button>
     </CardHeader>

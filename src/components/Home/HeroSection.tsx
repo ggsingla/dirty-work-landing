@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
+import { BRAND } from '@/constant/brand'
 import { ArrowRight, Check, Clock, Star } from 'lucide-react'
 
 const HeroSection = () => {
@@ -27,7 +28,7 @@ const HeroSection = () => {
           <div className="space-y-8 pt-8 lg:pt-0">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary">
               <Clock className="h-4 w-4" />
-              <span className="text-sm font-medium">Ready in less than 4 hours</span>
+              <span className="text-sm font-medium">Back in about 4 hours</span>
             </div>
 
             {/* Headline and description */}
@@ -36,8 +37,9 @@ const HeroSection = () => {
                 We&apos;ll do the <span className="text-primary">dirty work</span>.
               </h1>
               <p className="text-lg md:text-xl">
-                Get premium laundry service at <span className="font-medium text-primary">$25/pickup</span> with the Clean Hands Club
-                <span className="font-bold"> (vs. $35 regular price)</span>. Your clothes, back to you in just 4 hours.
+                You&apos;ve got better things to do than laundry. We pick it up, wash it, fold it and bring it back.
+                It&apos;s <span className="font-medium text-primary">$25 a pickup</span> for {BRAND.membership} members,
+                $35 for everyone else.
               </p>
             </div>
 
@@ -47,29 +49,29 @@ const HeroSection = () => {
                 <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
                   <Check className="h-4 w-4 text-primary" />
                 </div>
-                <p className="font-medium">Save $10 on every pickup with membership</p>
+                <p className="font-medium">First 20 lbs included, every time</p>
               </div>
               <div className="flex items-center gap-3">
                 <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
                   <Check className="h-4 w-4 text-primary" />
                 </div>
-                <p className="font-medium">20lbs included with every pickup</p>
+                <p className="font-medium">Collected from your door, returned folded</p>
               </div>
               <div className="flex items-center gap-3">
                 <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
                   <Check className="h-4 w-4 text-primary" />
                 </div>
-                <p className="font-medium">4-hour turnaround guaranteed</p>
+                <p className="font-medium">No membership needed to try us</p>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="group bg-primary hover:bg-primary/90 shadow-lg">
-                Start Saving Today
+                Schedule a pickup
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
               <Button size="lg" variant="outline" className="group">
-                Calculate Your Savings
+                See what it costs
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </div>
@@ -81,7 +83,7 @@ const HeroSection = () => {
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <span className="ml-1 text-sm font-medium">4.9/5 from 500+ reviews</span>
+                <span className="ml-1 text-sm font-medium">4.9/5 from 500+ laundry haters</span>
               </div>
             </div>
           </div>

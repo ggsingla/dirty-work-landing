@@ -8,28 +8,28 @@ import React from 'react'
 
 const regularFeatures = [
   { text: 'Same-day service', available: true },
-  { text: '4-hour turnaround', available: true },
+  { text: 'Back in about 4 hours', available: true },
   { text: 'Free pickup & delivery', available: true },
-  { text: 'First 20lbs included', available: true },
-  { text: 'Base price $35/pickup', available: true },
-  { text: 'Discounted rate ($10 off)', available: false },
-  { text: 'Priority scheduling', available: false },
-  { text: 'Premium customer support', available: false },
+  { text: 'First 20 lbs included', available: true },
+  { text: '$35 per pickup', available: true },
+  { text: '$10 off every pickup', available: false },
+  { text: 'First dibs on pickup slots', available: false },
+  { text: 'Priority support', available: false },
 ]
 
 const RegularPlanCard: React.FC = () => (
   <Card className="h-full flex flex-col bg-secondary min-h-[420px]">
     <CardHeader className="space-y-4 flex-1">
       <div>
-        <h3 className="text-2xl font-bold">Regular Service</h3>
-        <p className="text-sm md:text-base text-muted-foreground mt-1 font-sans">One-time service with no commitment</p>
+        <h3 className="text-2xl font-bold">One-off wash</h3>
+        <p className="text-sm md:text-base text-muted-foreground mt-1 font-sans">No membership, no strings</p>
       </div>
       <div className="flex items-baseline gap-1">
         <span className="font-heading text-4xl md:text-5xl font-bold">$35</span>
         <span className="text-muted-foreground font-sans">/pickup</span>
       </div>
       <Button variant="outline" className="w-full group">
-        Schedule Pickup
+        Schedule a pickup
         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
       </Button>
     </CardHeader>

@@ -18,8 +18,7 @@ const Footer = () => {
               <span className="font-heading text-xl font-bold">{BRAND.name}</span>
             </Link>
             <p className="text-muted-foreground">
-              {BRAND.tagline} Affordable, ultra-fast laundry with clothes returned in just 4 hours.
-              We make your life simpler by taking care of all your laundry needs!
+              {BRAND.tagline} You get your evening back, and your clothes in about 4 hours.
             </p>
             <Button variant="outline" className="group">
               <MessageCircle className="mr-2 h-4 w-4 transition-transform group-hover:scale-110" />
