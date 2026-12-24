@@ -10,10 +10,10 @@ const HeroSection = () => {
       <div className="relative w-full h-[300px] md:h-[400px] lg:absolute lg:left-0 lg:w-1/2 lg:h-full lg:top-0">
         <div className="relative w-full h-full">
           <Image
-            src="/hero-image.png"
-            alt="NoScrubs Laundry Service"
+            src="/hero.webp"
+            alt="Smiling customer waving next to a full laundry bag and the Dirty Work van"
             fill
-            className="object-contain"
+            className="object-contain mix-blend-multiply"
             priority
           />
         </div>
@@ -33,10 +33,10 @@ const HeroSection = () => {
             {/* Headline and description */}
             <div className="space-y-6">
               <h1 className="text-3xl font-extrabold sm:text-4xl md:text-5xl">
-                Save big and join the <span className="text-primary">Scrub Club</span> today!
+                We&apos;ll do the <span className="text-primary">dirty work</span>.
               </h1>
               <p className="text-lg md:text-xl">
-                Get premium laundry service at <span className="font-medium text-primary">$25/pickup</span> with membership
+                Get premium laundry service at <span className="font-medium text-primary">$25/pickup</span> with the Clean Hands Club
                 <span className="font-bold"> (vs. $35 regular price)</span>. Your clothes, back to you in just 4 hours.
               </p>
             </div>

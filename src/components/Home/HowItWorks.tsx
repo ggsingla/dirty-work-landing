@@ -7,25 +7,25 @@ const steps = [
   {
     title: 'Schedule',
     description: 'Easily schedule your laundry pickup through our app or website at your preferred time.',
-    image: '/process/schedule.png',
+    image: '/steps/schedule.webp',
     alt: 'Schedule your laundry pickup'
   },
   {
     title: 'Pickup',
     description: 'Our professional team arrives at your doorstep to collect your laundry.',
-    image: '/process/pickup.png',
+    image: '/steps/pickup.webp',
     alt: 'Laundry pickup service'
   },
   {
     title: 'Wash & Fold',
     description: 'We carefully wash, dry, and fold your clothes using premium products and techniques.',
-    image: '/process/wash-and-fold.png',
+    image: '/steps/wash-and-fold.webp',
     alt: 'Professional laundry care'
   },
   {
     title: 'Delivery',
     description: 'Your fresh, clean, and neatly folded laundry is delivered back to you.',
-    image: '/process/delivery.png',
+    image: '/steps/delivery.webp',
     alt: 'Fresh laundry delivery'
   }
 ]

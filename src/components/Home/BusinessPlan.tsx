@@ -77,7 +77,7 @@ const BusinessPlan = () => {
 
       {/* CTA Section */}
       <Card className="relative overflow-hidden border-primary/20">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-primary/10 to-transparent" />
         <div className="relative p-8 lg:p-12 grid lg:grid-cols-[1fr_300px] gap-8 items-center">
           <div className="space-y-6">
             <div className="space-y-4">
@@ -110,8 +110,8 @@ const BusinessPlan = () => {
 
           <div className="space-y-6 text-center lg:text-left">
             <div className="space-y-2">
-              <div className="text-sm font-medium text-primary">Limited Time Offer</div>
-              <p className="text-4xl font-bold">2 Weeks Free</p>
+              <div className="inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Limited Time Offer</div>
+              <p className="font-heading text-4xl font-bold">2 Weeks Free</p>
               <p className="text-sm text-muted-foreground">For new business partners</p>
             </div>
             <div className="space-y-3">

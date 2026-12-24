@@ -25,10 +25,10 @@ const RegularPlanCard: React.FC = () => (
         <p className="text-sm md:text-base text-muted-foreground mt-1 font-sans">One-time service with no commitment</p>
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="text-4xl md:text-5xl font-bold">$35</span>
+        <span className="font-heading text-4xl md:text-5xl font-bold">$35</span>
         <span className="text-muted-foreground font-sans">/pickup</span>
       </div>
-      <Button variant="outline" className="w-full group mt-2 md:mt-4">
+      <Button variant="outline" className="w-full group">
         Schedule Pickup
         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
       </Button>

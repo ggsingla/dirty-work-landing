@@ -2,7 +2,8 @@
 
 import React from 'react'
 import Tilt from 'react-parallax-tilt'
-import Image from 'next/image'
+import Logo from '@/components/Logo'
+import { BRAND } from '@/constant/brand'
 import { Check, ArrowRight } from 'lucide-react'
 import { Button } from '../ui/button'
 
@@ -22,7 +23,7 @@ const MembershipCardHighlight = () => {
         <div className="flex-1 space-y-8">
           <div className="space-y-4">
             <h2 className="text-4xl font-bold">
-              Join the Elite <span className="text-primary">Scrub Club</span> Membership
+              Join the <span className="text-primary">{BRAND.membership}</span>
             </h2>
           </div>
 
@@ -41,7 +42,7 @@ const MembershipCardHighlight = () => {
 
           <div className="space-y-4">
             <div className="flex items-baseline gap-2">
-              <span className="text-4xl font-bold text-primary">$9.99</span>
+              <span className="font-heading text-4xl font-bold text-primary">$9.99</span>
               <span className="text-muted-foreground">/month</span>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -51,7 +52,7 @@ const MembershipCardHighlight = () => {
           </div>
 
           <Button size="lg" className="group">
-            Join Scrub Club Elite
+            Join the Club
             <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>
@@ -78,25 +79,19 @@ const MembershipCardHighlight = () => {
 
               {/* Logo and Brand */}
               <div className="relative mb-4 flex items-center gap-3">
-                <Image
-                  src="/noscrubs-sq.png"
-                  alt="Noscrubs.io Logo"
-                  width={32}
-                  height={32}
-                  className="rounded-full ring-2 ring-primary-foreground/20"
-                />
-                <span className="text-2xl font-bold tracking-wide">Noscrubs.io</span>
+                <Logo className="rounded-[26%] ring-2 ring-primary-foreground/20" />
+                <span className="font-heading text-2xl font-bold tracking-wide">{BRAND.name}</span>
               </div>
 
               {/* Member Info */}
               <div className="relative mt-8 space-y-4">
                 <div>
                   <div className="text-xs uppercase tracking-wider opacity-70">Member</div>
-                  <div className="text-lg font-medium tracking-wide">John Scrubber</div>
+                  <div className="text-lg font-medium tracking-wide">Sam Sudsworth</div>
                 </div>
                 <div>
                   <div className="text-xs uppercase tracking-wider opacity-70">Member Since</div>
-                  <div className="font-signika">January 2024</div>
+                  <div>January 2024</div>
                 </div>
               </div>
 
@@ -105,7 +100,7 @@ const MembershipCardHighlight = () => {
                 <div className="text-right">
                   <div className="text-xs uppercase tracking-wider opacity-70">Status</div>
                   <div className="text-lg font-semibold tracking-wide">
-                    Scrub Club Elite
+                    {BRAND.membership}
                   </div>
                 </div>
               </div>

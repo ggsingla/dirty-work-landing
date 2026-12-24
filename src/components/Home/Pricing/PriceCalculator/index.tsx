@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import Image from 'next/image'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { calculateExtraCharge, ILLUSTRATIONS } from '@/lib/priceCalculatorUtils'
 
 const BASE_PRICE = 35
@@ -14,21 +14,12 @@ const MEMBER_PRICE = 25
 const PriceCalculator = () => {
 
   const [selectedWeight, setSelectedWeight] = useState(20)
-  const [memberPrice, setMemberPrice] = useState(0)
-  const [regularPrice, setRegularPrice] = useState(0)
-  const [activeIllustration, setActiveIllustration] = useState(ILLUSTRATIONS[0])
 
-  useEffect(() => {
-    const extraWeight = Math.max(0, selectedWeight - 20)
-    const extraCharge = calculateExtraCharge(extraWeight)
-
-    setRegularPrice(BASE_PRICE + extraCharge)
-    setMemberPrice(MEMBER_PRICE + extraCharge)
-
-    const newIllustration = ILLUSTRATIONS.find(item => selectedWeight <= item.max) || ILLUSTRATIONS[ILLUSTRATIONS.length - 1]
-    setActiveIllustration(newIllustration)
-  }, [selectedWeight])
-
+  const extraCharge = calculateExtraCharge(Math.max(0, selectedWeight - 20))
+  const regularPrice = BASE_PRICE + extraCharge
+  const memberPrice = MEMBER_PRICE + extraCharge
+  const activeIllustration =
+    ILLUSTRATIONS.find(item => selectedWeight <= item.max) ?? ILLUSTRATIONS[ILLUSTRATIONS.length - 1]
 
   return (
     <Card className="mt-8 border-muted-foreground/20">
@@ -59,7 +50,7 @@ const PriceCalculator = () => {
             {/* Weight Display */}
             <Card className="bg-primary/5 border-primary">
               <CardContent className="text-center p-8">
-                <div className="text-5xl font-bold text-primary">{selectedWeight} lbs</div>
+                <div className="font-heading text-5xl font-bold text-primary">{selectedWeight} lbs</div>
                 <p className="text-sm text-muted-foreground mt-2">
                   {selectedWeight <= 20
                     ? 'Within base weight limit'
@@ -70,7 +61,7 @@ const PriceCalculator = () => {
 
             {/* Weight Selector */}
             <div className="space-y-4">
-              <label className="font-medium">Select your laundry weight:</label>
+              <label className="block font-medium">Select your laundry weight:</label>
               <div className="space-y-3">
                 <Slider
                   value={[selectedWeight]}
@@ -112,7 +103,7 @@ const PriceCalculator = () => {
               <Card className="hover:border-muted-foreground/30 transition-colors">
                 <CardContent className="p-6 text-center flex flex-col gap-3 h-full">
                   <h4 className="font-medium">Regular Price</h4>
-                  <div className="text-3xl font-bold">
+                  <div className="font-heading text-3xl font-bold">
                     ${regularPrice.toFixed(2)}
                   </div>
                   <p className="text-sm text-muted-foreground mt-auto">
@@ -128,7 +119,7 @@ const PriceCalculator = () => {
               <Card className="border-primary bg-primary/5 hover:bg-primary/10 transition-colors">
                 <CardContent className="p-6 text-center space-y-3">
                   <h4 className="font-medium">Member Price</h4>
-                  <div className="text-3xl font-bold text-primary">
+                  <div className="font-heading text-3xl font-bold text-primary">
                     ${memberPrice.toFixed(2)}
                   </div>
                   <p className="text-sm text-muted-foreground">+ $9.99/month</p>

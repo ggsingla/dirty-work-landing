@@ -69,8 +69,8 @@ const BucketSlider = React.forwardRef<
         {...props}
       >
         <div className="absolute bottom-0 w-full h-full overflow-hidden">
-          <div className="relative h-full w-full bg-gradient-to-b from-primary/20 to-white rounded-xl overflow-hidden">
-            <SliderPrimitive.Range className="absolute bottom-0 w-full bg-gradient-to-b from-primary to-primary/70" />
+          <div className="relative h-full w-full bg-linear-to-b from-primary/20 to-white rounded-xl overflow-hidden">
+            <SliderPrimitive.Range className="absolute bottom-0 w-full bg-linear-to-b from-primary to-primary/70" />
           </div>
         </div>
 

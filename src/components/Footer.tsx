@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import Logo from '@/components/Logo'
+import { BRAND } from '@/constant/brand'
 import { MessageCircle } from 'lucide-react'
 import { Button } from './ui/button'
 
@@ -9,21 +10,15 @@ const Footer = () => {
   return (
     <footer className="border-t border-border bg-secondary">
       <div className="container py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr,1fr,1fr,1fr] lg:gap-8">
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-8">
           {/* Brand Section */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/noscrubs-sq.png"
-                alt="NoScrubs Logo"
-                width={40}
-                height={40}
-                className="rounded-full"
-              />
-              <span className="text-xl font-bold">NoScrubs.io</span>
+              <Logo className="h-10 w-10" />
+              <span className="font-heading text-xl font-bold">{BRAND.name}</span>
             </Link>
             <p className="text-muted-foreground">
-              NoScrubs delivers affordable, ultra-fast laundry service, with clothes returned in just 4 hours.
+              {BRAND.tagline} Affordable, ultra-fast laundry with clothes returned in just 4 hours.
               We make your life simpler by taking care of all your laundry needs!
             </p>
             <Button variant="outline" className="group">
@@ -66,7 +61,7 @@ const Footer = () => {
             <h3 className="text-lg font-semibold">About Us</h3>
             <ul className="space-y-3 text-muted-foreground">
               <li>
-                <Link href="/careers" className="hover:text-primary transition-colors">Working at No Scrubs</Link>
+                <Link href="/careers" className="hover:text-primary transition-colors">Working at {BRAND.name}</Link>
               </li>
               <li>
                 <Link href="/how-it-works" className="hover:text-primary transition-colors">How it works</Link>
@@ -80,7 +75,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border/10 pt-8 text-muted-foreground sm:flex-row">
-          <p>© 2025 NoScrubs.io</p>
+          <p>© {new Date().getFullYear()} {BRAND.name}</p>
           <div className="flex gap-8">
             <Link href="/privacy" className="hover:text-primary transition-colors">
               Privacy Policy

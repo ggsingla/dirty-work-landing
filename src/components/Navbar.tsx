@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import Logo from '@/components/Logo'
+import { BRAND } from '@/constant/brand'
 import { Button } from '@/components/ui/button'
 import { Menu } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
@@ -34,21 +35,15 @@ const Navbar = () => {
   return (
     <header
       className={`sticky top-0 z-50 w-full border-b ${scrolled
-        ? 'border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60'
+        ? 'border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60'
         : 'border-transparent bg-background'
         } transition-all duration-200`}
     >
       <nav className="container flex h-16 items-center">
         {/* Logo */}
         <Link href="/" className="mr-8 flex items-center gap-2">
-          <Image
-            src="/noscrubs-sq.png"
-            alt="NoScrubs Logo"
-            width={32}
-            height={32}
-            className="rounded-full"
-          />
-          <span className="text-xl font-extrabold">NoScrubs</span>
+          <Logo />
+          <span className="font-heading text-xl font-extrabold">{BRAND.name}</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -86,14 +81,8 @@ const Navbar = () => {
             <SheetContent side="right">
               <div className="flex flex-col gap-6 pt-6">
                 <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-                  <Image
-                    src="/noscrubs-sq.png"
-                    alt="NoScrubs Logo"
-                    width={32}
-                    height={32}
-                    className="rounded-full"
-                  />
-                  <span className="text-xl font-bold">NoScrubs</span>
+                  <Logo />
+                  <span className="font-heading text-xl font-bold">{BRAND.name}</span>
                 </Link>
 
                 <div className="flex flex-col gap-4">
