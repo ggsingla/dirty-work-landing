@@ -73,8 +73,8 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:mt-16">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 sm:order-last">
+        <div className="mt-8 flex flex-col items-center gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:justify-between lg:mt-16">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 sm:order-last">
             {LEGAL.map((name) => (
               <li key={name}>
                 <a
