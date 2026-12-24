@@ -11,8 +11,8 @@ import { Button } from "../ui/button";
 
 const FAQ = () => {
   return (
-    <section id="faq" className="container py-24">
-      <div className="mx-auto space-y-16 max-w-5xl">
+    <section id="faq" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
+      <div className="mx-auto space-y-8 md:space-y-16 max-w-5xl">
         {/* Section Header */}
         <div className="text-center space-y-4">
           <h2 className="text-3xl font-bold sm:text-4xl">

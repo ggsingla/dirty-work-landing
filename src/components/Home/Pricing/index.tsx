@@ -5,10 +5,10 @@ import PriceCalculator from './PriceCalculator'
 const Pricing = () => {
 
   return (
-    <section id="pricing" className='relative py-24 overflow-hidden'>
+    <section id="pricing" className='relative scroll-mt-10 py-12 md:scroll-mt-0 md:py-24 overflow-hidden'>
 
       <div className='container relative z-10'>
-        <div className='text-center space-y-4 mb-16'>
+        <div className='text-center space-y-4 mb-8 md:mb-16'>
           <h2 className='text-4xl font-bold sm:text-5xl'>
             Dirty laundry, <span className="text-primary">clean pricing</span>
           </h2>
@@ -17,7 +17,7 @@ const Pricing = () => {
           </p>
         </div>
 
-        <Tabs defaultValue="comparison" className="w-full mb-12">
+        <Tabs defaultValue="comparison" className="w-full md:mb-12">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
             <TabsTrigger value="comparison">Compare plans</TabsTrigger>
             <TabsTrigger value="calculator">Price calculator</TabsTrigger>

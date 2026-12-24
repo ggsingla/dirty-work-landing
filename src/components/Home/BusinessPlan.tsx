@@ -48,7 +48,7 @@ const BUSINESS_BENEFITS = [
 
 const BusinessPlan = () => {
   return (
-    <section className="container py-24 space-y-12" id="business">
+    <section className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24 space-y-8 md:space-y-12" id="business">
       <div className="text-center space-y-4">
         <h2 className="text-3xl font-bold sm:text-4xl">
           Your mess is <span className="text-primary">our business</span>

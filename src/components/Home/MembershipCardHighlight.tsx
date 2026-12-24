@@ -17,8 +17,8 @@ const memberBenefits = [
 
 const MembershipCardHighlight = () => {
   return (
-    <section id="membership" className="container py-24">
-      <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center">
+    <section id="membership" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
+      <div className="grid grid-cols-1 gap-10 md:gap-16 lg:grid-cols-2 lg:items-center">
         {/* Benefits Side */}
         <div className="flex-1 space-y-8">
           <div className="space-y-4">
@@ -27,7 +27,7 @@ const MembershipCardHighlight = () => {
             </h2>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4 md:space-y-6">
             {memberBenefits.map((benefit, index) => (
               <div key={index} className="space-y-2">
                 <div className="flex items-center gap-3">

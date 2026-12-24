@@ -7,7 +7,7 @@ import { ArrowRight, Check, Clock, Star } from 'lucide-react'
 
 const HeroSection = () => {
   return (
-    <section id="hero" className="relative py-12 lg:py-24">
+    <section id="hero" className="relative pt-6 pb-8 md:py-12 lg:py-24">
       <div className="relative w-full h-[300px] md:h-[400px] lg:absolute lg:left-0 lg:w-1/2 lg:h-full lg:top-0">
         <div className="relative w-full h-full">
           <Image
