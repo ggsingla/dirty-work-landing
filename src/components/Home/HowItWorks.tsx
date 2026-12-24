@@ -39,27 +39,27 @@ const HowItWorks = () => {
         <h2 className="text-3xl font-bold sm:text-4xl">
           How it <span className="text-primary">works</span>
         </h2>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+        <p className="text-muted-foreground text-lg text-balance max-w-2xl mx-auto">
           Four steps. You&apos;re only needed for the first two.
         </p>
       </div>
 
       {/* Steps Grid */}
       <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        className="grid grid-cols-2 gap-x-3 gap-y-9 md:gap-x-6 lg:grid-cols-4"
       >
         {steps.map((step, index) => (
           <div key={step.title}>
-            <Card className="relative group hover:shadow-lg transition-all duration-300 border-2 border-border/50 pt-8 h-[400px] flex flex-col">
-              <CardContent className="flex-1 flex flex-col">
+            <Card className="relative group hover:shadow-lg transition-all duration-300 border-2 border-border/50 pt-8 h-full md:h-[400px] flex flex-col">
+              <CardContent className="flex-1 flex flex-col px-3 pb-4 md:px-6 md:pb-6">
                 {/* Step Number */}
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2">
+                <div className="absolute -top-5 md:-top-6 left-1/2 -translate-x-1/2">
                   <div className="relative">
                     {/* Background Circle */}
                     <div className="absolute inset-0 rounded-full bg-primary blur-[2px] scale-110 opacity-50" />
                     {/* Main Circle */}
-                    <div className="relative w-12 h-12 rounded-full bg-primary ring-4 ring-background flex items-center justify-center">
-                      <span className="text-xl font-bold text-primary-foreground">
+                    <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary ring-4 ring-background flex items-center justify-center">
+                      <span className="text-lg md:text-xl font-bold text-primary-foreground">
                         {index + 1}
                       </span>
                     </div>
@@ -67,19 +67,20 @@ const HowItWorks = () => {
                 </div>
 
                 {/* Image Container - Fixed Height */}
-                <div className="h-48 relative mb-6">
+                <div className="h-28 sm:h-40 md:h-48 relative mb-3 md:mb-6">
                   <Image
                     src={step.image}
                     alt={step.alt}
                     fill
+                    sizes="(max-width: 1023px) 50vw, 25vw"
                     className="object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
 
                 {/* Content - Will take remaining space */}
-                <div className="flex-1 flex flex-col justify-between text-center space-y-4">
-                  <h3 className="text-xl font-semibold">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
+                <div className="flex-1 flex flex-col md:justify-between text-center space-y-1.5 md:space-y-4">
+                  <h3 className="text-base leading-snug md:text-xl font-semibold text-balance">{step.title}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground">{step.description}</p>
                 </div>
               </CardContent>
             </Card>
