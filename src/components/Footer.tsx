@@ -33,6 +33,9 @@ const COLUMNS: { title: string; items: { name: string; href?: string }[] }[] = [
   },
 ]
 
+// Placeholders: this is a concept site, so the legal pages themselves don't exist yet
+const LEGAL = ['Privacy Policy', 'Terms of Service', 'Pricing Policy']
+
 const Footer = () => {
   return (
     <footer className="border-t border-border bg-secondary">
@@ -70,9 +73,22 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <p className="mt-8 border-t border-border pt-6 text-sm text-muted-foreground lg:mt-16">
-          © {new Date().getFullYear()} {BRAND.name}
-        </p>
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:mt-16">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 sm:order-last">
+            {LEGAL.map((name) => (
+              <li key={name}>
+                <a
+                  href="#"
+                  onClick={(event) => event.preventDefault()}
+                  className="inline-block py-1 hover:text-primary transition-colors"
+                >
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>© {new Date().getFullYear()} {BRAND.name}</p>
+        </div>
       </div>
     </footer>
   )
