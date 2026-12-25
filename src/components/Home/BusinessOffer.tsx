@@ -1,0 +1,81 @@
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { HandCoins, ArrowRight, CheckCircle } from "lucide-react"
+
+const BUSINESS_BENEFITS = [
+  {
+    text: "Daily pickup & delivery",
+    highlight: "So you never run out of clean towels"
+  },
+  {
+    text: "Flexible billing options",
+    highlight: "Pay per item or weight"
+  },
+  {
+    text: "Same-day service",
+    highlight: "Back in less than 4 hours"
+  },
+  {
+    text: "Eco-friendly cleaning",
+    highlight: "Safe for sensitive skin"
+  }
+]
+
+/** The business call to action. It follows the pricing section, whose bottom padding is the gap above it. */
+const BusinessOffer = () => {
+  return (
+    <section id="business-offer" className="container scroll-mt-24 pb-12 md:pb-24">
+      <Card className="relative overflow-hidden border-primary/20">
+        <div className="absolute inset-0 bg-linear-to-r from-primary/10 to-transparent" />
+        <div className="relative p-8 lg:p-12 grid lg:grid-cols-[1fr_300px] gap-8 items-center">
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <h2 className="text-2xl font-bold">We&apos;ll take a load off your team</h2>
+              <p className="text-muted-foreground">
+                Tell us what you get through in a week and we&apos;ll build a plan around your schedule and budget.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              {BUSINESS_BENEFITS.map((benefit, index) => (
+                <div key={index} className="space-y-2">
+                  <div className="flex items-center gap-2 font-medium">
+                    <CheckCircle className="h-5 w-5 text-primary" />
+                    {benefit.text}
+                  </div>
+                  <p className="text-sm text-muted-foreground pl-7">
+                    {benefit.highlight}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 text-sm text-primary">
+              <HandCoins className="h-4 w-4" />
+              From $99 a week for small businesses
+            </div>
+          </div>
+
+          <div className="space-y-6 text-center lg:text-left">
+            <div className="space-y-2">
+              <div className="inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Limited-time offer</div>
+              <p className="font-heading text-4xl font-bold">2 weeks free</p>
+              <p className="text-sm text-muted-foreground">For new business partners</p>
+            </div>
+            <div className="space-y-3">
+              <Button size="lg" className="w-full gap-2 group">
+                Get a quote
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                No long-term contracts
+              </p>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </section>
+  )
+}
+
+export default BusinessOffer

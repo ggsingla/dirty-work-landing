@@ -1,131 +1,139 @@
 'use client'
 
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Dumbbell, Sparkles, HandCoins, ArrowRight, CheckCircle, Shirt, Leaf } from "lucide-react"
+import Image from 'next/image'
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { CoffeeIcon, DumbbellIcon, FlowerIcon, HandHeartIcon } from './BusinessIcons'
 
 const BUSINESS_TYPES = [
   {
-    icon: Dumbbell,
-    title: "Gyms & Studios",
-    description: "Sweaty towels out, fresh towels in, ready for the next class."
+    id: 'cafes',
+    icon: CoffeeIcon,
+    title: 'Cafés & restaurants',
+    description: "Aprons, napkins and uniforms, minus last night's marinara.",
+    image: '/business/cafe.webp',
+    alt: 'A barista in an apron pouring coffee',
+    position: 'object-[57%_31%]'
   },
   {
-    icon: Sparkles,
-    title: "Spas & Salons",
-    description: "Robes and linens soft enough to keep your clients horizontal."
+    id: 'spas',
+    icon: FlowerIcon,
+    title: 'Spas & salons',
+    description: 'Robes and linens soft enough to keep your clients horizontal.',
+    image: '/business/spa.webp',
+    alt: 'A spa guest in a white robe and towel, sipping tea',
+    position: 'object-[57%_12%]'
   },
   {
-    icon: Shirt,
-    title: "Cafés & Restaurants",
-    description: "Aprons, napkins and uniforms, minus last night's marinara."
+    id: 'gyms',
+    icon: DumbbellIcon,
+    title: 'Gyms & studios',
+    description: 'Sweaty towels out, fresh towels in, ready for the next class.',
+    image: '/business/gym.webp',
+    alt: 'A woman loading a weight plate onto a barbell',
+    position: 'object-[60%_22%]'
   },
   {
-    icon: Leaf,
-    title: "Wellness Centers",
-    description: "Gentle, eco-friendly cleaning for therapy linens and covers."
-  }
-]
-
-const BUSINESS_BENEFITS = [
-  {
-    text: "Daily pickup & delivery",
-    highlight: "So you never run out of clean towels"
-  },
-  {
-    text: "Flexible billing options",
-    highlight: "Pay per item or weight"
-  },
-  {
-    text: "Same-day service",
-    highlight: "Back in less than 4 hours"
-  },
-  {
-    text: "Eco-friendly cleaning",
-    highlight: "Safe for sensitive skin"
+    id: 'wellness',
+    icon: HandHeartIcon,
+    title: 'Wellness centers',
+    description: 'Gentle, eco-friendly cleaning for therapy linens and covers.',
+    image: '/business/wellness.webp',
+    alt: 'A stack of clean green towels on a wooden stool',
+    position: 'object-[57%_12%]'
   }
 ]
 
 const BusinessPlan = () => {
+  const [selected, setSelected] = useState(BUSINESS_TYPES[0].id)
+
   return (
-    <section className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24 space-y-8 md:space-y-12" id="business">
-      <div className="text-center space-y-4">
-        <h2 className="text-3xl font-bold sm:text-4xl">
-          Your mess is <span className="text-primary">our business</span>
-        </h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Towels, robes, aprons, uniforms. If your team goes through a pile of it, we&apos;ll keep it clean and coming.
-        </p>
-      </div>
+    <section id="business" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:px-12 md:py-24">
+      <div className="grid gap-2 rounded-[28px] bg-card p-3 shadow-xl ring-1 shadow-foreground/5 ring-border/70 md:rounded-[36px] md:p-5 lg:grid-cols-2 lg:gap-0">
+        {/* Every photo is stacked here, so switching between them is a crossfade */}
+        <div className="relative aspect-4/3 overflow-hidden rounded-[18px] bg-muted md:aspect-16/10 md:rounded-[22px] lg:order-2 lg:aspect-auto lg:min-h-[600px]">
+          {BUSINESS_TYPES.map((type) => (
+            <Image
+              key={type.id}
+              src={type.image}
+              alt={type.alt}
+              fill
+              sizes="(width < 1024px) 100vw, 600px"
+              aria-hidden={type.id !== selected}
+              className={cn(
+                'object-cover transition-opacity duration-500 motion-reduce:transition-none',
+                type.position,
+                type.id !== selected && 'opacity-0'
+              )}
+            />
+          ))}
+        </div>
 
-      {/* Business Types Grid */}
-      <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-4">
-        {BUSINESS_TYPES.map((type, index) => {
-          const Icon = type.icon
-          return (
-            <Card key={index} className="p-4 md:p-6 space-y-2 md:space-y-3 group hover:shadow-lg transition-all">
-              <div className="h-10 w-10 md:h-12 md:w-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Icon className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-              </div>
-              <h3 className="font-semibold leading-snug">{type.title}</h3>
-              <p className="text-sm text-muted-foreground">{type.description}</p>
-            </Card>
-          )
-        })}
-      </div>
+        <div className="flex flex-col justify-center px-3 pt-5 pb-4 md:p-7 lg:py-9 lg:pr-14 lg:pl-10">
+          <h2 className="text-3xl font-bold text-balance sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+            Your mess is <span className="text-primary">our business</span>
+          </h2>
+          <p className="mt-3 text-lg text-muted-foreground lg:mt-4">
+            If your team goes through a pile of it, we&apos;ll keep it clean and coming.
+          </p>
 
-      {/* CTA Section */}
-      <Card className="relative overflow-hidden border-primary/20">
-        <div className="absolute inset-0 bg-linear-to-r from-primary/10 to-transparent" />
-        <div className="relative p-8 lg:p-12 grid lg:grid-cols-[1fr_300px] gap-8 items-center">
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold">We&apos;ll take a load off</h3>
-              <p className="text-muted-foreground">
-                Tell us what you get through in a week and we&apos;ll build a plan around your schedule and budget.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-6">
-              {BUSINESS_BENEFITS.map((benefit, index) => (
-                <div key={index} className="space-y-2">
-                  <div className="flex items-center gap-2 font-medium">
-                    <CheckCircle className="h-5 w-5 text-primary" />
-                    {benefit.text}
+          <ul className="mt-5 mb-6 lg:mt-7 lg:mb-8">
+            {BUSINESS_TYPES.map((type) => {
+              const Icon = type.icon
+              const isSelected = type.id === selected
+              return (
+                <li key={type.id} className="border-b border-border/80">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isSelected}
+                      aria-controls={`business-${type.id}`}
+                      onClick={() => setSelected(type.id)}
+                      className={cn(
+                        'group flex w-full cursor-pointer items-center gap-3.5 rounded-lg py-3 text-left text-lg font-semibold transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden lg:text-xl',
+                        isSelected ? 'text-primary' : 'text-muted-foreground'
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          'grid size-11 shrink-0 place-items-center rounded-xl bg-(--cut) transition-colors',
+                          isSelected
+                            ? 'text-primary-foreground [--cut:var(--color-primary)]'
+                            : 'text-primary [--cut:color-mix(in_srgb,var(--color-primary)_10%,var(--color-card))] group-hover:[--cut:color-mix(in_srgb,var(--color-primary)_18%,var(--color-card))]'
+                        )}
+                      >
+                        <Icon className="size-6" />
+                      </span>
+                      {type.title}
+                    </button>
+                  </h3>
+                  <div
+                    id={`business-${type.id}`}
+                    className={cn(
+                      'grid transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none',
+                      isSelected ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-4 pl-[58px] text-balance text-foreground/80">{type.description}</p>
+                    </div>
                   </div>
-                  <p className="text-sm text-muted-foreground pl-7">
-                    {benefit.highlight}
-                  </p>
-                </div>
-              ))}
-            </div>
+                </li>
+              )
+            })}
+          </ul>
 
-            <div className="flex items-center gap-2 text-sm text-primary">
-              <HandCoins className="h-4 w-4" />
-              From $99 a week for small businesses
-            </div>
-          </div>
-
-          <div className="space-y-6 text-center lg:text-left">
-            <div className="space-y-2">
-              <div className="inline-block rounded-full bg-highlight px-3 py-1 text-sm font-semibold text-highlight-foreground">Limited-time offer</div>
-              <p className="font-heading text-4xl font-bold">2 weeks free</p>
-              <p className="text-sm text-muted-foreground">For new business partners</p>
-            </div>
-            <div className="space-y-3">
-              <Button size="lg" className="w-full gap-2 group">
-                Get a quote
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                No long-term contracts
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:justify-start">
+            <Button asChild size="lg" className="h-12 w-full rounded-xl text-base sm:w-auto">
+              <a href="#business-offer">Join as a business</a>
+            </Button>
+            <p className="text-sm text-muted-foreground">From $99 a week. No long-term contracts.</p>
           </div>
         </div>
-      </Card>
+      </div>
     </section>
   )
 }
 
-export default BusinessPlan 
+export default BusinessPlan

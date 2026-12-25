@@ -10,8 +10,8 @@ import { useState, useEffect } from 'react'
 
 const routes = [
   { name: 'How it works', href: '#how-it-works' },
-  { name: 'Pricing', href: '#pricing' },
   { name: 'Business', href: '#business' },
+  { name: 'Pricing', href: '#pricing' },
   { name: 'FAQ', href: '#faq' },
 ]
 

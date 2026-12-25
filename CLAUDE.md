@@ -18,6 +18,7 @@ Ideas to build next live in `UPCOMING.md`. Read it when asked what to work on, a
 - Brand name, tagline, membership name and contact details come from `src/constant/brand.ts`. Some copy and the pictures still hardcode the name, so search for it before renaming.
 - Colors: bottle green `primary`, cream `background`, butter-yellow `highlight` saved for one-off offers and savings. Use the tokens in `src/app/globals.css`, never raw hex. `src/app/icon.svg` is the exception: it repeats the green by hand.
 - Pictures are soft 3D illustrations with gradients, highlights and shadows. Their green matches the buttons.
+- The business section is the exception: it uses real photos (free Unsplash license) with other brands' names cropped or painted out.
 
 ## Facts the copy must agree on
 
