@@ -6,7 +6,7 @@ import { Slider } from '@/components/ui/slider'
 import { BRAND } from '@/constant/brand'
 import { calculateExtraCharge } from '@/lib/priceCalculatorUtils'
 import PlanCard from './PlanCard'
-import LaundryBasket from './PriceCalculator/LaundryBasket'
+import LaundryBasket from './LaundryBasket'
 
 const BASE_PRICE = 35
 const MEMBER_PRICE = 25
