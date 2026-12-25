@@ -169,6 +169,19 @@
     --bob: 7s;
   }
 
+  /* The plus is the icon's 1st and 3rd strokes. They pop in from their center when the calendar changes */
+  .plusIcon path:is(:nth-child(1), :nth-child(3)) {
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s;
+  }
+
+  .pickup:is(:hover, :focus-visible) .plusIcon path:is(:nth-child(1), :nth-child(3)) {
+    transform: none;
+    transition: transform 0.35s 0.08s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+
   .hero:has(.pickup:hover) .van img {
     /* Keeps brake listed, or it would replay each time the hover ends */
     animation:

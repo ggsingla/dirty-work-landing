@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { BRAND } from '@/constant/brand'
 import { cn } from '@/lib/utils'
-import { ArrowRight, CalendarDays, Check, Star } from 'lucide-react'
+import { ArrowRight, CalendarDays, CalendarPlus, Check, Star } from 'lucide-react'
 import styles from './HeroSection.module.css'
 import HeroVan from './HeroVan'
 
@@ -43,7 +43,15 @@ const HeroSection = () => {
                   )}
                 >
                   Schedule a pickup
-                  <CalendarDays className="ml-2 h-4 w-4 transition-transform group-hover:-rotate-12" />
+                  <span className="relative ml-2 h-4 w-4">
+                    <CalendarDays className="absolute inset-0 h-4 w-4 transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0" />
+                    <CalendarPlus
+                      className={cn(
+                        styles.plusIcon,
+                        'absolute inset-0 h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100'
+                      )}
+                    />
+                  </span>
                 </Button>
                 <Button
                   size="lg"
