@@ -54,7 +54,7 @@
       opacity 0.08s var(--delay);
   }
 
-  /* The first load drops in when the calculator opens */
+  /* The first load drops in when the page loads */
   @starting-style {
     .in {
       opacity: 0;
