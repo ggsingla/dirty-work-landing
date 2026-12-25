@@ -1,0 +1,64 @@
+/* A 461 x 580 scene. Clothes are placed with y = 0 at 148 down, which leaves room for the tallest pile.
+   The basket is drawn at 86%, so the clothes stay the main thing. */
+.scene {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 461 / 580;
+  container-type: inline-size;
+}
+
+.basket {
+  position: absolute;
+  top: calc((22 + 148) / 580 * 100%);
+  left: 7%;
+  width: 86%;
+  height: auto;
+}
+
+/* Clothes fall in freely from above, but never show below the basket's near rim */
+.inside {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(-30% -60%, 130% -60%, 130% 53.8%, 87.0% 53.8%, 80.9% 55.2%, 44.9% 59.8%, 35.4% 58.9%, 19.0% 53.4%, 12.2% 50.6%, -30% 50.6%);
+}
+
+.piece {
+  position: absolute;
+  top: calc((var(--y) + 148) / 580 * 100%);
+  left: calc(var(--x) / 461 * 100%);
+  width: calc(var(--w) / 461 * 100%);
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0.8cqw 0.9cqw hsl(var(--foreground) / 0.28));
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+
+.in {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    transform: translate(-50%, -50%) translateY(-125cqw) rotate(calc(var(--turn) - 28deg));
+    transition:
+      transform 0.32s var(--delay) cubic-bezier(0.5, 0, 0.8, 0.4),
+      opacity 0.12s calc(var(--delay) + 0.2s);
+  }
+
+  .in {
+    transform: translate(-50%, -50%) rotate(var(--turn));
+    /* Falls, sinks a touch into the pile, then settles */
+    transition:
+      transform 0.62s var(--delay)
+        linear(0, 0.06 12%, 0.24 24%, 0.55 36%, 1 49%, 1.035 57%, 1.04 62%, 1.01 74%, 0.992 84%, 1),
+      opacity 0.08s var(--delay);
+  }
+
+  /* The first load drops in when the calculator opens */
+  @starting-style {
+    .in {
+      opacity: 0;
+      transform: translate(-50%, -50%) translateY(-125cqw) rotate(calc(var(--turn) - 28deg));
+    }
+  }
+}

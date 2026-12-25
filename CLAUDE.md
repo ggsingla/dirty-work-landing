@@ -24,7 +24,7 @@ Ideas to build next live in `UPCOMING.md`. Read it when asked what to work on, a
 These appear in several components and in `src/constant/faq.json`, so change them everywhere at once.
 
 - $35 per pickup, or $25 for members plus $9.99 a month. No membership needed to book.
-- First 20 lbs included, then $1/lb for the next 20, $1.50/lb for the 20 after, $2/lb beyond 60 (`src/lib/priceCalculatorUtils.ts`).
+- 5 lb minimum per pickup. First 20 lbs included, then $1/lb for the next 20, $1.50/lb for the 20 after, $2/lb beyond 60 (`src/lib/priceCalculatorUtils.ts`).
 - "About 4 hours" turnaround, never guaranteed.
 - Austin and Houston only.
 

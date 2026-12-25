@@ -4,13 +4,31 @@ import { Card, CardContent } from '@/components/ui/card'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
-import Image from 'next/image'
 import { useState } from 'react'
 import { BRAND } from '@/constant/brand'
-import { calculateExtraCharge, ILLUSTRATIONS } from '@/lib/priceCalculatorUtils'
+import { calculateExtraCharge } from '@/lib/priceCalculatorUtils'
+import LaundryBasket from './LaundryBasket'
 
 const BASE_PRICE = 35
 const MEMBER_PRICE = 25
+const MIN_WEIGHT = 5
+const MAX_WEIGHT = 100
+const WEIGHT_MARKS = [MIN_WEIGHT, 20, 40, 60, 80, MAX_WEIGHT]
+
+// The slider's 20px thumb stays inside the track, so marks shift by up to half its width to line up with it
+const markPosition = (weight: number) => {
+  const progress = (weight - MIN_WEIGHT) / (MAX_WEIGHT - MIN_WEIGHT)
+  return `calc(${progress * 100}% + ${10 - progress * 20}px)`
+}
+
+const pileRemark = (weight: number) => {
+  if (weight < 10) return 'Barely a pile'
+  if (weight <= 20) return 'A normal week'
+  if (weight <= 40) return 'Two normal weeks'
+  if (weight <= 60) return 'Been busy?'
+  if (weight <= 80) return 'We see you'
+  return 'No judgment'
+}
 
 const PriceCalculator = () => {
 
@@ -19,40 +37,29 @@ const PriceCalculator = () => {
   const extraCharge = calculateExtraCharge(Math.max(0, selectedWeight - 20))
   const regularPrice = BASE_PRICE + extraCharge
   const memberPrice = MEMBER_PRICE + extraCharge
-  const activeIllustration =
-    ILLUSTRATIONS.find(item => selectedWeight <= item.max) ?? ILLUSTRATIONS[ILLUSTRATIONS.length - 1]
-
   return (
     <Card className="mt-8 border-muted-foreground/20">
-      <CardContent className="p-8 space-y-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div className="h-full flex flex-col justify-center">
-            <div className="relative aspect-square w-full overflow-hidden rounded-xl">
-              <Image
-                src={activeIllustration.image}
-                alt="Laundry load size reference"
-                fill
-                className="object-cover transition-opacity duration-300"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                priority
-              />
-            </div>
+      <CardContent className="p-4 sm:p-8">
+        {/* The basket sits right above the slider on phones, so both stay in view while sliding */}
+        <div className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8">
+          <div className="order-1 flex justify-center self-center overflow-hidden rounded-xl bg-accent/40 px-4 lg:order-none lg:row-span-2">
+            <LaundryBasket weight={selectedWeight} />
           </div>
 
-          {/* Right Column - Calculator */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-bold mb-3">How big is the pile?</h3>
-              <p className="text-muted-foreground">
-                The first 20 lbs are included. The next 20 are $1 per lb, the 20 after that $1.50, and anything more is $2.
-              </p>
-            </div>
+          <div>
+            <h3 className="text-2xl font-bold mb-3">How big is the pile?</h3>
+            <p className="text-muted-foreground">
+              Pickups start at {MIN_WEIGHT} lbs, and the first 20 are included. The next 20 are $1 per lb, the 20 after that $1.50, and anything more is $2.
+            </p>
+          </div>
 
+          <div className="order-2 space-y-6 lg:order-none lg:space-y-8">
             {/* Weight Display */}
             <Card className="bg-primary/5 border-primary">
-              <CardContent className="text-center p-8">
-                <div className="font-heading text-5xl font-bold text-primary">{selectedWeight} lbs</div>
-                <p className="text-sm text-muted-foreground mt-2">
+              <CardContent className="text-center p-4 sm:p-8">
+                <div className="font-heading text-4xl sm:text-5xl font-bold text-primary">{selectedWeight} lbs</div>
+                <p className="mt-2 font-medium">{pileRemark(selectedWeight)}</p>
+                <p className="text-sm text-muted-foreground">
                   {selectedWeight <= 20
                     ? 'All included in the base price'
                     : `${selectedWeight - 20} lbs over the included 20`}
@@ -67,35 +74,22 @@ const PriceCalculator = () => {
                 <Slider
                   value={[selectedWeight]}
                   onValueChange={(value) => setSelectedWeight(value[0])}
-                  max={100}
+                  min={MIN_WEIGHT}
+                  max={MAX_WEIGHT}
                   step={5}
                   className="w-full"
                 />
-                <div className="w-full flex justify-between text-xs text-muted-foreground text-center px-2">
-                  <span className='flex flex-col items-center gap-1 w-1'>
-                    <p>|</p>
-                    <p>0</p>
-                  </span>
-                  <span className='flex flex-col items-center gap-1 w-2'>
-                    <p>|</p>
-                    <p>20</p>
-                  </span>
-                  <span className='flex flex-col items-center gap-1 w-2'>
-                    <p>|</p>
-                    <p>40</p>
-                  </span>
-                  <span className='flex flex-col items-center gap-1 w-2'>
-                    <p>|</p>
-                    <p>60</p>
-                  </span>
-                  <span className='flex flex-col items-center gap-1 w-2'>
-                    <p>|</p>
-                    <p>80</p>
-                  </span>
-                  <span className='flex flex-col items-center gap-1 w-2'>
-                    <p>|</p>
-                    <p>100</p>
-                  </span>
+                <div className="relative h-9 text-xs text-muted-foreground">
+                  {WEIGHT_MARKS.map((weight) => (
+                    <span
+                      key={weight}
+                      className="absolute flex -translate-x-1/2 flex-col items-center gap-1"
+                      style={{ left: markPosition(weight) }}
+                    >
+                      <span aria-hidden="true">|</span>
+                      {weight}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
