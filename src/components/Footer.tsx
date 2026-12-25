@@ -6,7 +6,6 @@ import FooterBubbles from '@/components/FooterBubbles'
 import Logo from '@/components/Logo'
 import { BRAND } from '@/constant/brand'
 import { cn } from '@/lib/utils'
-import styles from './Footer.module.css'
 
 const COLUMNS: { title: string; wide?: boolean; items: { name: string; href?: string }[] }[] = [
   {
@@ -33,7 +32,7 @@ const COLUMNS: { title: string; wide?: boolean; items: { name: string; href?: st
 
 const Footer = () => {
   return (
-    <footer className={styles.footer}>
+    <footer className="@container relative overflow-clip bg-linear-to-b/srgb from-primary to-deep text-background [--pad:1rem] md:[--pad:2rem] lg:[--pad:3rem]">
       <div className="container pt-9 md:pt-12 lg:pt-14">
         <div className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-[minmax(0,1fr)_repeat(3,auto)] md:gap-x-[clamp(36px,5vw,72px)]">
           <div className="max-md:col-span-2">

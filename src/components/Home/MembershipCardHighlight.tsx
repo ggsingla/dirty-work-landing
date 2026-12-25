@@ -9,7 +9,6 @@ import { Check, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '../ui/button'
 import MembershipStamp from './MembershipStamp'
-import styles from './MembershipCardHighlight.module.css'
 
 const signature = Mrs_Saint_Delafield({ weight: '400', subsets: ['latin'], preload: false })
 
@@ -26,7 +25,7 @@ const CardFace = ({ back, hidden, children }: { back?: boolean; hidden: boolean;
     aria-hidden={hidden}
     className={cn(
       'absolute inset-0 overflow-hidden rounded-xl bg-primary bg-linear-to-br from-primary-foreground/15 via-transparent to-foreground/30 text-primary-foreground backface-hidden',
-      styles.face,
+      'shadow-[0_0_0_1px_hsl(var(--primary-foreground)/0.14),0_calc(1.5rem*var(--k,1))_calc(2.4rem*var(--k,1))_calc(-0.7rem*var(--k,1))_hsl(var(--foreground)/0.6)]',
       back && 'rotate-y-180'
     )}
   >
@@ -34,7 +33,12 @@ const CardFace = ({ back, hidden, children }: { back?: boolean; hidden: boolean;
       <LogoMark className="absolute -top-3 -right-8 h-64 w-72 -rotate-12 opacity-10 transition-transform duration-700 ease-out group-hover:scale-105" />
     )}
     {children}
-    <div className={cn(styles.glare, back && styles.glareBack)} />
+    <div
+      className={cn(
+        'absolute inset-0 bg-[radial-gradient(circle_at_var(--glare-at)_var(--glare-y,0%),hsl(var(--primary-foreground)/0.34),transparent_62%)] opacity-0 transition-opacity duration-600 ease-[ease] group-hover:opacity-100',
+        back ? '[--glare-at:calc(100%_-_var(--glare-x,50%))]' : '[--glare-at:var(--glare-x,50%)]'
+      )}
+    />
     <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-primary-foreground/20" />
   </div>
 )
@@ -61,12 +65,12 @@ const MemberCard = () => {
         currentTarget.style.setProperty('--glare-x', `${((clientX - left) / width) * 100}%`)
         currentTarget.style.setProperty('--glare-y', `${((clientY - top) / height) * 100}%`)
       }}
-      className={cn(styles.member, 'group relative h-55 w-full')}
+      className="group relative h-55 w-full"
     >
       <div
         className={cn(
           'absolute inset-0 transition-transform duration-700 ease-in-out transform-3d motion-reduce:animate-none motion-reduce:transition-none',
-          peek === 'playing' && styles.peek
+          peek === 'playing' && 'animate-peek'
         )}
         style={{ transform: `perspective(1200px) rotateY(${flipped ? 180 : 0}deg)` }}
       >
@@ -141,11 +145,16 @@ const MemberCard = () => {
 
 const MembershipCardHighlight = () => {
   return (
-    <section id="membership" className={styles.club}>
-      <div className={styles.letter}>
-        <MembershipStamp className={styles.stamp} />
+    <section
+      id="membership"
+      className="relative isolate mt-[clamp(84px,9vw,130px)] scroll-mt-[calc(4rem+clamp(56px,6vw,88px)+1.5rem)] overflow-x-clip before:absolute before:inset-x-[-9%] before:inset-y-0 before:-z-1 before:rounded-[50%_50%_0_0/clamp(44px,9vw,150px)_clamp(44px,9vw,150px)_0_0] before:bg-envelope"
+    >
+      <div className="relative top-[clamp(-88px,-6vw,-56px)] z-1 mx-auto mb-[clamp(-150px,-9vw,-60px)] w-[min(100%-32px,640px)] rounded-t-[6px] bg-card px-5 pt-6 pb-[58px] text-card-foreground shadow-[0_0_0_1px_hsl(var(--border)),0_24px_50px_-10px_hsl(var(--foreground)/0.45)] sm:px-11 sm:pt-8 sm:pb-18 lg:w-[min(100%-48px,1060px)] lg:px-14 lg:pt-11 lg:pb-[162px] min-[75rem]:w-[min(100%-32px,1060px)]">
+        <MembershipStamp className="absolute top-2 right-2.5 w-[98px] rotate-2 overflow-visible min-[21.875rem]:top-2.5 min-[21.875rem]:w-29 sm:top-6 sm:right-7 sm:w-54 lg:top-[34px] lg:right-11 lg:w-71" />
 
-        <h2 className={cn(styles.heading, 'font-extrabold')}>Join the {BRAND.membership}</h2>
+        <h2 className="mb-4 max-w-[5.6em] text-[length:clamp(40px,5.7vw,76px)] leading-[0.96] font-extrabold tracking-[-0.035em] min-[28.75rem]:max-w-[7.6em] sm:mt-3 sm:mb-6 sm:max-w-[8em]">
+          Join the {BRAND.membership}
+        </h2>
         <div className="space-y-2 text-lg text-pretty lg:max-w-[410px] min-[1200px]:max-w-[460px]">
           <p className="max-lg:hidden">Dear laundry hater,</p>
           <p className="max-lg:hidden">
@@ -156,7 +165,7 @@ const MembershipCardHighlight = () => {
           </p>
         </div>
 
-        <div className={styles.card}>
+        <div className="mx-[-26px] mt-[18px] mb-[16px] member-card-scale sm:mx-auto sm:mt-[22px] sm:mb-[20px] sm:w-[23.75rem] sm:rotate-2 lg:absolute lg:top-[270px] lg:right-0 lg:m-0 lg:w-[calc(23.75rem*var(--k))] lg:rotate-4 lg:[--k:1.0625] min-[75rem]:top-[252px] min-[75rem]:right-[-68px] min-[75rem]:[--k:1.375]">
           <Tilt
             className="mx-auto w-95 max-w-full"
             tiltMaxAngleX={12}
@@ -200,13 +209,18 @@ const MembershipCardHighlight = () => {
         </div>
       </div>
 
-      <div className={styles.envelope}>
-        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" className={styles.lip}>
+      <div className="relative z-2 bg-primary pb-[clamp(48px,5vw,72px)] text-primary-foreground">
+        <svg
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute bottom-[calc(100%-3px)] left-[-8px] h-[clamp(44px,8vw,120px)] w-[calc(100%+16px)] fill-primary drop-shadow-[0_-5px_7px_hsl(var(--foreground)/0.22)] [clip-path:inset(-30px_0_0_0)]"
+        >
           <path d="M0 0 L430 82 Q500 96 570 82 L1000 0 V100 H0Z" />
         </svg>
         <div className="container grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 pt-[22px] sm:flex sm:justify-center sm:gap-7 sm:pt-[clamp(28px,3vw,44px)] lg:gap-[clamp(24px,3.4vw,48px)]">
           <div className="flex gap-0.5 whitespace-nowrap max-[399px]:flex-col min-[400px]:items-baseline min-[400px]:gap-2">
-            <span className={cn(styles.price, 'font-heading font-extrabold tabular-nums')}>$9.99</span>
+            <span className="font-heading text-[44px] leading-none font-extrabold tracking-[-0.03em] tabular-nums sm:text-[56px]">$9.99</span>
             <span className="sm:text-lg">a month</span>
           </div>
           <p className="leading-[1.45] text-pretty max-sm:col-span-2 max-sm:row-start-2 sm:max-w-[27ch] sm:text-lg sm:leading-[1.45] lg:max-w-[35ch]">

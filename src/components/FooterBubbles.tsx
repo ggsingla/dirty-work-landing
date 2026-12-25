@@ -3,11 +3,18 @@
 import { Fragment, useEffect, useRef, type CSSProperties } from 'react'
 import { BRAND } from '@/constant/brand'
 import { cn } from '@/lib/utils'
-import styles from './Footer.module.css'
 
 const WORDS = BRAND.name.toUpperCase().split(' ')
 
 const KERNING: Record<string, string> = { WO: '-0.024em' }
+
+const PARTICLE = 'absolute m-[calc(var(--size)/-2)] size-(--size) will-change-transform'
+const BUBBLE = cn(
+  PARTICLE,
+  'bg-[url(/footer/bubble.webp)] bg-size-[100%] bg-center motion-safe:animate-bubble',
+  'motion-safe:group-data-waiting/stage:invisible motion-safe:group-data-waiting/stage:[animation-play-state:paused]'
+)
+const DROPLET = cn(PARTICLE, 'rounded-full bg-background')
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
@@ -19,7 +26,7 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
 
   const add = (x: number, y: number, size: number, path: { climb: number; time: number; delay: number; beat: number; drift: number; opacity: number }) => {
     const bubble = document.createElement('span')
-    bubble.className = styles.bubble
+    bubble.className = BUBBLE
     const bottom = still ? (path.climb * -path.delay) / path.time + y : y - 0.3
     bubble.style.cssText = `left:calc(50% + ${x}em);bottom:${bottom}em;opacity:${path.opacity};--size:${size}em;--climb:${path.climb}em;--time:${path.time}s;--delay:${path.delay}s;--beat:${path.beat}s;--drift:${path.drift}em`
     bubble.addEventListener('animationend', () => {
@@ -81,7 +88,7 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
       const reach = size * random(0.62, 0.95)
       const at = (distance: number, fall = 0) =>
         `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance + fall}px)`
-      droplet.className = styles.droplet
+      droplet.className = DROPLET
       droplet.style.cssText = `left:${x}px;top:${y}px;--size:${Math.max(2, size * random(0.05, 0.1))}px`
       layer.append(droplet)
       droplet.animate(
@@ -141,7 +148,7 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
     if (bubble) pop(bubble)
   }
   const onMove = (event: PointerEvent) => {
-    if (event.pointerType !== 'touch') stage.classList.toggle(styles.overBubble, !!bubbleAt(event, 5))
+    if (event.pointerType !== 'touch') stage.style.cursor = bubbleAt(event, 5) ? 'pointer' : ''
   }
 
   const resize = new ResizeObserver(() => {
@@ -170,20 +177,21 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
 
 function raiseNameOnce(stage: HTMLElement) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
-  stage.classList.add(styles.waiting)
+  stage.dataset.waiting = ''
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return
       observer.disconnect()
-      stage.classList.add(styles.rising)
-      stage.classList.remove(styles.waiting)
+      stage.dataset.rising = ''
+      delete stage.dataset.waiting
     },
     { threshold: 0.45 }
   )
   observer.observe(stage)
   return () => {
     observer.disconnect()
-    stage.classList.remove(styles.waiting, styles.rising)
+    delete stage.dataset.waiting
+    delete stage.dataset.rising
   }
 }
 
@@ -204,15 +212,24 @@ const FooterBubbles = () => {
   }, [])
 
   return (
-    <div ref={stageRef} className={cn(styles.stage, 'font-heading')} aria-hidden="true">
-      <div className={styles.name}>
+    <div
+      ref={stageRef}
+      aria-hidden="true"
+      className="group/stage relative mt-2.5 h-[1.74em] cursor-default font-heading text-[length:calc(var(--width)/var(--fit))] leading-[0.8] font-extrabold select-none [--fit:2.93] [--sink:1.8em] [--width:calc(min(100cqw,80rem)_-_2*var(--pad))] min-[35rem]:h-[0.93em] min-[35rem]:[--fit:5.86] min-[35rem]:[--sink:1em]"
+    >
+      <div className="absolute bottom-[-0.06em] left-[calc(50%-var(--width)/2)] whitespace-nowrap opacity-38">
         {WORDS.map((word, w) => (
           <Fragment key={word}>
-            <span className={styles.word}>
+            <span
+              className={cn(
+                'block mask-[linear-gradient(#000_8%,#0009_36%,#0003_68%,#0000_94%)] min-[35rem]:inline-block',
+                w === 0 ? 'ml-[-0.051em] text-[1.099em] min-[35rem]:text-[1em]' : 'ml-[-0.008em] min-[35rem]:ml-0'
+              )}
+            >
               {[...word].map((letter, i) => (
                 <span
                   key={i}
-                  className={styles.letter}
+                  className="inline-block group-data-rising/stage:transition-transform group-data-rising/stage:delay-[calc(var(--i)*55ms)] group-data-rising/stage:duration-1000 group-data-rising/stage:ease-[cubic-bezier(0.22,1.28,0.36,1)] group-data-waiting/stage:translate-y-(--sink)"
                   style={{ '--i': w * WORDS[0].length + i, marginLeft: KERNING[word[i - 1] + letter] } as CSSProperties}
                 >
                   {letter}
@@ -222,7 +239,7 @@ const FooterBubbles = () => {
           </Fragment>
         ))}
       </div>
-      <div ref={layerRef} className={styles.bubbles} />
+      <div ref={layerRef} className="pointer-events-none absolute inset-0" />
     </div>
   )
 }

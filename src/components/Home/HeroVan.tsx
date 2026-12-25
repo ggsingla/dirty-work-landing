@@ -3,8 +3,6 @@
 import type { MouseEvent } from 'react'
 import Image from 'next/image'
 import { BRAND } from '@/constant/brand'
-import { cn } from '@/lib/utils'
-import styles from './HeroSection.module.css'
 
 const brakeAgain = ({ currentTarget: van }: MouseEvent<HTMLDivElement>) => {
   const image = van.querySelector('img')
@@ -17,7 +15,10 @@ const brakeAgain = ({ currentTarget: van }: MouseEvent<HTMLDivElement>) => {
 }
 
 const HeroVan = () => (
-  <div className={cn(styles.van, 'cursor-pointer select-none')} onClick={brakeAgain}>
+  <div
+    className="absolute bottom-[9%] left-[37%] z-2 w-[66%] cursor-pointer select-none [-webkit-tap-highlight-color:transparent] motion-safe:animate-drive"
+    onClick={brakeAgain}
+  >
     <Image
       src="/hero/delivery-van.webp"
       alt={`${BRAND.name} van`}
@@ -26,7 +27,7 @@ const HeroVan = () => (
       sizes="(width < 768px) 85vw, 61vw"
       loading="eager"
       draggable={false}
-      className="w-full"
+      className="w-full origin-bottom motion-safe:animate-brake motion-safe:group-has-[[data-pickup]:hover]/hero:animate-rumble"
     />
   </div>
 )

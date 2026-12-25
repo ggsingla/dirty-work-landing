@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant plus-strokes (& path:is(:nth-child(1), :nth-child(3)));
 
 @utility container {
   margin-inline: auto;
@@ -46,6 +47,8 @@
   --color-highlight-foreground: hsl(var(--highlight-foreground));
 
   --color-sky: hsl(var(--sky));
+  --color-meadow: hsl(var(--meadow));
+  --color-deep: hsl(var(--deep));
 
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
@@ -68,6 +71,14 @@
   --animate-accordion-up: accordion-up 0.28s ease;
   --animate-bob: bob 3s ease-in-out infinite;
   --animate-fill: fill 5s linear forwards;
+  --animate-drive: drive 1.5s 0.15s cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+  --animate-brake: brake 0.5s 1.35s ease-out;
+  /* brake must stay listed, or it replays when the hover ends */
+  --animate-rumble: brake 0.5s 1.35s ease-out, rumble 0.3s linear infinite;
+  --animate-pop: pop 0.32s 1.75s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  --animate-float: appear 0.4s 1.9s ease-out backwards, float var(--float-time, 5s) ease-in-out infinite alternate;
+  --animate-peek: peek 1.3s 0.5s cubic-bezier(0.45, 0, 0.3, 1);
+  --animate-bubble: rise var(--time) linear var(--delay) both, sway var(--beat) ease-in-out var(--delay) infinite alternate;
 
   @keyframes fill {
     from {
@@ -78,6 +89,73 @@
   @keyframes bob {
     50% {
       transform: translateY(-4px);
+    }
+  }
+
+  @keyframes drive {
+    from {
+      transform: translateX(100cqw);
+    }
+  }
+
+  @keyframes brake {
+    35% {
+      transform: rotate(-1.4deg);
+    }
+    70% {
+      transform: rotate(0.5deg);
+    }
+  }
+
+  @keyframes rumble {
+    50% {
+      transform: translateY(-2px) rotate(0.25deg);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+    to {
+      transform: translateY(5px) rotate(1deg);
+    }
+  }
+
+  @keyframes peek {
+    0%,
+    100% {
+      transform: perspective(1200px) rotateY(0);
+    }
+    45% {
+      transform: perspective(1200px) rotateY(32deg);
+    }
+  }
+
+  @keyframes rise {
+    to {
+      translate: 0 calc(var(--climb) * -1);
+    }
+  }
+
+  @keyframes sway {
+    from {
+      transform: translateX(calc(var(--drift) * -1));
+    }
+    to {
+      transform: translateX(var(--drift));
     }
   }
 
@@ -111,6 +189,27 @@
 
 @utility text-balance {
   text-wrap: balance;
+}
+
+@utility bg-envelope {
+  background-image: linear-gradient(
+    in oklab,
+    hsl(var(--meadow)),
+    color-mix(in oklab, hsl(var(--meadow)) 72%, hsl(var(--primary))) 20%,
+    color-mix(in oklab, hsl(var(--meadow)) 22%, hsl(var(--primary))) 44%,
+    color-mix(in oklab, hsl(var(--primary)) 62%, hsl(var(--foreground))) 67%,
+    color-mix(in oklab, hsl(var(--primary)) 25%, hsl(var(--foreground))) 84%
+  );
+}
+
+@utility member-card-scale {
+  --spacing: calc(0.25rem * var(--k, 1));
+  --text-xs: calc(0.75rem * var(--k, 1));
+  --text-sm: calc(0.875rem * var(--k, 1));
+  --text-base: calc(1rem * var(--k, 1));
+  --text-lg: calc(1.125rem * var(--k, 1));
+  --text-2xl: calc(1.5rem * var(--k, 1));
+  --radius-xl: calc(0.75rem * var(--k, 1));
 }
 
 @layer base {
