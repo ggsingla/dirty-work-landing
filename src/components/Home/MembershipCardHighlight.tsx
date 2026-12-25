@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Mrs_Saint_Delafield } from 'next/font/google'
 import Tilt from 'react-parallax-tilt'
 import Logo, { LogoMark } from '@/components/Logo'
@@ -8,22 +8,26 @@ import { BRAND } from '@/constant/brand'
 import { Check, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '../ui/button'
+import MembershipStamp from './MembershipStamp'
+import styles from './MembershipCardHighlight.module.css'
 
 const signature = Mrs_Saint_Delafield({ weight: '400', subsets: ['latin'], preload: false })
 
+/** `short` replaces the text below desktop, where the letter is trimmed to the essentials. */
 const memberBenefits = [
-  '$10 off every pickup',
-  'First 20 lbs included, every time',
-  'First dibs on pickup slots, plus priority support',
-  'Members-only offers',
-  'Cancel anytime, no guilt trip',
+  { text: '$10 off every pickup', highlight: true },
+  { text: 'First 20 lbs included, every time', short: 'First 20 lbs included' },
+  { text: 'First dibs on pickup slots, plus priority support', short: 'First dibs on pickups' },
+  { text: 'Members-only offers', desktopOnly: true },
+  { text: 'Cancel anytime, no guilt trip', short: 'Cancel anytime' },
 ]
 
 const CardFace = ({ back, hidden, children }: { back?: boolean; hidden: boolean; children: ReactNode }) => (
   <div
     aria-hidden={hidden}
     className={cn(
-      'absolute inset-0 overflow-hidden rounded-xl bg-primary bg-linear-to-br from-primary-foreground/15 via-transparent to-foreground/30 text-primary-foreground shadow-2xl backface-hidden',
+      'absolute inset-0 overflow-hidden rounded-xl bg-primary bg-linear-to-br from-primary-foreground/15 via-transparent to-foreground/30 text-primary-foreground backface-hidden',
+      styles.face,
       back && 'rotate-y-180'
     )}
   >
@@ -31,17 +35,40 @@ const CardFace = ({ back, hidden, children }: { back?: boolean; hidden: boolean;
       <LogoMark className="absolute -top-3 -right-8 h-64 w-72 -rotate-12 opacity-10 transition-transform duration-700 ease-out group-hover:scale-105" />
     )}
     {children}
+    <div className={cn(styles.glare, back && styles.glareBack)} />
     <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-primary-foreground/20" />
   </div>
 )
 
 const MemberCard = () => {
   const [flipped, setFlipped] = useState(false)
+  const [peek, setPeek] = useState<'waiting' | 'playing' | 'done'>('waiting')
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (peek !== 'waiting' || !cardRef.current) return
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setPeek('playing'), {
+      threshold: 1,
+    })
+    observer.observe(cardRef.current)
+    return () => observer.disconnect()
+  }, [peek])
 
   return (
-    <div className="group relative h-[220px] w-full">
+    <div
+      ref={cardRef}
+      onPointerMove={({ currentTarget, clientX, clientY }) => {
+        const { left, top, width, height } = currentTarget.getBoundingClientRect()
+        currentTarget.style.setProperty('--glare-x', `${((clientX - left) / width) * 100}%`)
+        currentTarget.style.setProperty('--glare-y', `${((clientY - top) / height) * 100}%`)
+      }}
+      className={cn(styles.member, 'group relative h-55 w-full')}
+    >
       <div
-        className="absolute inset-0 transition-transform duration-700 ease-in-out transform-3d motion-reduce:transition-none"
+        className={cn(
+          'absolute inset-0 transition-transform duration-700 ease-in-out transform-3d motion-reduce:animate-none motion-reduce:transition-none',
+          peek === 'playing' && styles.peek
+        )}
         style={{ transform: `perspective(1200px) rotateY(${flipped ? 180 : 0}deg)` }}
       >
         <CardFace hidden={flipped}>
@@ -78,7 +105,7 @@ const MemberCard = () => {
                 <span
                   className={cn(
                     signature.className,
-                    'translate-y-1.5 -rotate-3 pl-3 text-[2.125rem] leading-none min-[375px]:text-[2.5rem] sm:pl-4 sm:text-[2.875rem]'
+                    'translate-y-1.5 -rotate-3 pl-3 text-[calc(2.125rem*var(--k,1))] leading-none min-[375px]:text-[calc(2.5rem*var(--k,1))] sm:pl-4 sm:text-[calc(2.875rem*var(--k,1))]'
                   )}
                 >
                   Sam Sudsworth
@@ -103,8 +130,11 @@ const MemberCard = () => {
         type="button"
         aria-label="Flip the member card"
         aria-pressed={flipped}
-        onClick={() => setFlipped(!flipped)}
-        className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        onClick={() => {
+          setPeek('done')
+          setFlipped(!flipped)
+        }}
+        className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
       />
     </div>
   )
@@ -112,63 +142,85 @@ const MemberCard = () => {
 
 const MembershipCardHighlight = () => {
   return (
-    <section id="membership" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
-      <div className="grid grid-cols-1 gap-10 md:gap-16 lg:grid-cols-2 lg:items-center">
-        {/* Benefits Side */}
-        <div className="flex-1 space-y-8">
-          <div className="space-y-4">
-            <h2 className="text-4xl font-bold">
-              Join the <span className="text-primary">{BRAND.membership}</span>
-            </h2>
-          </div>
+    <section id="membership" className={styles.club}>
+      <div className={styles.letter}>
+        <MembershipStamp className={styles.stamp} />
 
-          <div className="space-y-4 md:space-y-6">
-            {memberBenefits.map((benefit, index) => (
-              <div key={index} className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-                    <Check className="h-4 w-4 text-primary" />
-                  </div>
-                  <p className="text-lg">{benefit}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-4">
-            <div className="flex items-baseline gap-2">
-              <span className="font-heading text-4xl font-bold text-primary">$9.99</span>
-              <span className="text-muted-foreground">/month</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Pickups drop from $35 to $25, so membership pays for itself with your first bag each month.
-            </p>
-          </div>
-
-          <Button size="lg" className="group">
-            Join the club
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Button>
+        <h2 className={cn(styles.heading, 'font-extrabold')}>Join the {BRAND.membership}</h2>
+        <div className="space-y-2 text-lg text-pretty lg:max-w-[410px] min-[1200px]:max-w-[460px]">
+          <p className="max-lg:hidden">Dear laundry hater,</p>
+          <p className="max-lg:hidden">
+            Here&apos;s your card. Flip it over, wave it about, show it to people who still do their own washing.
+          </p>
+          <p className="max-w-[24em] text-balance lg:hidden">
+            You get a card. Your laundry gets cheaper. One small monthly fee, no catch.
+          </p>
         </div>
 
-        {/* Card Side */}
-        <div className="flex-1 flex flex-col gap-6 justify-center items-center sm:py-12 sm:bg-accent/40 sm:rounded-2xl h-full">
+        <div className={styles.card}>
           <Tilt
-            className="w-[380px] max-w-full"
-            glareEnable={true}
-            glareMaxOpacity={0.4}
-            glareBorderRadius="10px"
-            glareColor="#ffffff"
-            glarePosition="all"
-            tiltMaxAngleX={15}
-            tiltMaxAngleY={15}
+            className="mx-auto w-95 max-w-full"
+            tiltMaxAngleX={12}
+            tiltMaxAngleY={12}
             perspective={2000}
-            scale={1.05}
+            scale={1.04}
             transitionSpeed={2000}
           >
             <MemberCard />
           </Tilt>
-          <p className="text-sm text-muted-foreground">Go on, flip it over.</p>
+          <p className="mt-[14px] text-center text-[15px] text-muted-foreground lg:mt-[22px]">Go on, flip it over.</p>
+        </div>
+
+        <div className="lg:mt-[18px] lg:max-w-[410px] min-[1200px]:max-w-[460px]">
+          <p className="text-lg max-lg:hidden">It gets you:</p>
+          <ul className="mb-3.5 min-[460px]:max-lg:grid min-[460px]:max-lg:grid-cols-2 min-[460px]:max-lg:gap-x-4 lg:mt-2 lg:mb-[22px]">
+            {memberBenefits.map(({ text, short, highlight, desktopOnly }) => (
+              <li
+                key={text}
+                className={cn(
+                  'flex gap-3 py-1.5 text-lg leading-[1.4] text-balance min-[460px]:max-sm:gap-[9px] min-[460px]:max-sm:text-base sm:py-2',
+                  desktopOnly && 'max-lg:hidden'
+                )}
+              >
+                <span className="mt-px flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+                  <Check aria-hidden="true" className="h-[13px] w-[13px]" strokeWidth={3.2} />
+                </span>
+                <span className={cn(short && 'max-lg:hidden')}>
+                  {highlight ? (
+                    <mark className="-mx-[0.22em] rounded-[3px] bg-highlight px-[0.22em] font-semibold text-highlight-foreground">
+                      {text}
+                    </mark>
+                  ) : (
+                    text
+                  )}
+                </span>
+                {short && <span className="lg:hidden">{short}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className={styles.envelope}>
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" className={styles.lip}>
+          <path d="M0 0 L430 82 Q500 96 570 82 L1000 0 V100 H0Z" />
+        </svg>
+        <div className="container grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 pt-[22px] sm:flex sm:justify-center sm:gap-7 sm:pt-[clamp(28px,3vw,44px)] lg:gap-[clamp(24px,3.4vw,48px)]">
+          <div className="flex gap-0.5 whitespace-nowrap max-[399px]:flex-col min-[400px]:items-baseline min-[400px]:gap-2">
+            <span className={cn(styles.price, 'font-heading font-extrabold tabular-nums')}>$9.99</span>
+            <span className="sm:text-lg">a month</span>
+          </div>
+          <p className="leading-[1.45] text-pretty max-sm:col-span-2 max-sm:row-start-2 sm:max-w-[27ch] sm:text-lg sm:leading-[1.45] lg:max-w-[35ch]">
+            Pickups drop from $35 to <span className="font-bold text-highlight">$25</span>, so it pays for itself with
+            your first bag each month.
+          </p>
+          <Button
+            size="lg"
+            className="group h-12 bg-background px-[22px] text-base font-semibold text-foreground shadow-lg hover:bg-card focus-visible:ring-3 focus-visible:ring-primary-foreground sm:px-[30px]"
+          >
+            Join the club
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
+          </Button>
         </div>
       </div>
     </section>

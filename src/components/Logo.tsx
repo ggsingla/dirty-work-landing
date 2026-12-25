@@ -1,3 +1,4 @@
+import type { SVGProps } from 'react'
 import { cn } from '@/lib/utils'
 
 const Strokes = () => (
@@ -11,8 +12,9 @@ const Strokes = () => (
 )
 
 /** The "dw" on its own, in the current text color. */
-export const LogoMark = ({ className }: { className?: string }) => (
+export const LogoMark = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
   <svg
+    {...props}
     viewBox="0 7 100 90"
     aria-hidden="true"
     className={className}
