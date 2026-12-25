@@ -17,7 +17,7 @@ const Pricing = () => {
           </p>
         </div>
 
-        <Tabs defaultValue="comparison" className="w-full md:mb-12">
+        <Tabs defaultValue="comparison" className="w-full">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
             <TabsTrigger value="comparison">Compare plans</TabsTrigger>
             <TabsTrigger value="calculator">Price calculator</TabsTrigger>
