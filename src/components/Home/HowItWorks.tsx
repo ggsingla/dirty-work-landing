@@ -53,7 +53,7 @@ const HowItWorks = () => {
       >
         {steps.map((step, index) => (
           <div key={step.title}>
-            <Card className="relative group hover:shadow-lg transition-all duration-300 border-2 border-border/50 pt-8 h-full md:h-[400px] flex flex-col">
+            <Card className="relative group hover:shadow-lg transition-all duration-300 border-2 border-border/50 pt-8 h-full md:min-h-[400px] flex flex-col">
               <CardContent className="flex-1 flex flex-col px-3 pb-4 md:px-6 md:pb-6">
                 {/* Step Number */}
                 <div className="absolute -top-5 md:-top-6 left-1/2 -translate-x-1/2">

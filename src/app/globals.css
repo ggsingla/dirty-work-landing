@@ -3,9 +3,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The one page width. Everything from the navbar to the footer lines up with it, except the membership letter. */
 @utility container {
   margin-inline: auto;
   padding-inline: 1rem;
+  max-width: 80rem !important;
+
+  @variant md {
+    padding-inline: 2rem;
+  }
+
+  @variant lg {
+    padding-inline: 3rem;
+  }
 }
 
 @theme inline {
@@ -58,6 +68,13 @@
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-bob: bob 3s ease-in-out infinite;
+  --animate-fill: fill 5s linear forwards;
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
 
   @keyframes bob {
     50% {

@@ -12,7 +12,7 @@ import { Button } from "../ui/button";
 const FAQ = () => {
   return (
     <section id="faq" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
-      <div className="mx-auto space-y-8 md:space-y-16 max-w-5xl">
+      <div className="space-y-8 md:space-y-16">
         {/* Section Header */}
         <div className="text-center space-y-4">
           <h2 className="text-3xl font-bold sm:text-4xl">
@@ -24,7 +24,7 @@ const FAQ = () => {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="mx-auto">
+        <div>
           <Accordion type="single" collapsible className="w-full">
             {faqItems.map((item, index) => (
               <AccordionItem
@@ -35,7 +35,7 @@ const FAQ = () => {
                 <AccordionTrigger className="text-left text-lg hover:text-primary">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
+                <AccordionContent className="max-w-3xl text-muted-foreground leading-relaxed">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>

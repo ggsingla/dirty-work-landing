@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { CoffeeIcon, DumbbellIcon, FlowerIcon, HandHeartIcon } from './BusinessIcons'
@@ -47,10 +47,30 @@ const BUSINESS_TYPES = [
 
 const BusinessPlan = () => {
   const [selected, setSelected] = useState(BUSINESS_TYPES[0].id)
+  // The types take turns until someone picks one, and only while the section is on screen
+  const [isAutoplaying, setIsAutoplaying] = useState(true)
+  const [isInView, setIsInView] = useState(false)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { threshold: 0.4 })
+    observer.observe(panel)
+    return () => observer.disconnect()
+  }, [])
+
+  const showNext = () => {
+    const index = BUSINESS_TYPES.findIndex((type) => type.id === selected)
+    setSelected(BUSINESS_TYPES[(index + 1) % BUSINESS_TYPES.length].id)
+  }
 
   return (
-    <section id="business" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:px-12 md:py-24">
-      <div className="grid gap-2 rounded-[28px] bg-card p-3 shadow-xl ring-1 shadow-foreground/5 ring-border/70 md:rounded-[36px] md:p-5 lg:grid-cols-2 lg:gap-0">
+    <section id="business" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
+      <div
+        ref={panelRef}
+        className="grid gap-2 rounded-[28px] bg-card p-3 shadow-xl ring-1 shadow-foreground/5 ring-border/70 md:rounded-[36px] md:p-5 lg:grid-cols-2 lg:gap-0"
+      >
         {/* Every photo is stacked here, so switching between them is a crossfade */}
         <div className="relative aspect-4/3 overflow-hidden rounded-[18px] bg-muted md:aspect-16/10 md:rounded-[22px] lg:order-2 lg:aspect-auto lg:min-h-[600px]">
           {BUSINESS_TYPES.map((type) => (
@@ -78,18 +98,21 @@ const BusinessPlan = () => {
             If your team goes through a pile of it, we&apos;ll keep it clean and coming.
           </p>
 
-          <ul className="mt-5 mb-6 lg:mt-7 lg:mb-8">
+          <ul className="group/list mt-5 mb-6 lg:mt-7 lg:mb-8">
             {BUSINESS_TYPES.map((type) => {
               const Icon = type.icon
               const isSelected = type.id === selected
               return (
-                <li key={type.id} className="border-b border-border/80">
+                <li key={type.id} className="relative border-b border-border/80">
                   <h3>
                     <button
                       type="button"
                       aria-expanded={isSelected}
                       aria-controls={`business-${type.id}`}
-                      onClick={() => setSelected(type.id)}
+                      onClick={() => {
+                        setSelected(type.id)
+                        setIsAutoplaying(false)
+                      }}
                       className={cn(
                         'group flex w-full cursor-pointer items-center gap-3.5 rounded-lg py-3 text-left text-lg font-semibold transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden lg:text-xl',
                         isSelected ? 'text-primary' : 'text-muted-foreground'
@@ -116,9 +139,20 @@ const BusinessPlan = () => {
                     )}
                   >
                     <div className="overflow-hidden">
-                      <p className="pb-4 pl-[58px] text-balance text-foreground/80">{type.description}</p>
+                      <p className="min-h-[calc(3lh+1rem)] pb-4 pl-[58px] text-balance text-foreground/80 min-[360px]:min-h-[calc(2lh+1rem)] md:min-h-0 lg:min-h-[calc(2lh+1rem)]">{type.description}</p>
                     </div>
                   </div>
+                  {/* Fills up while this type is showing, then hands over to the next. Pointing at the list pauses it. */}
+                  {isSelected && isAutoplaying && (
+                    <span
+                      aria-hidden="true"
+                      onAnimationEnd={showNext}
+                      className={cn(
+                        'absolute inset-x-0 -bottom-px h-0.5 origin-left animate-fill rounded-full bg-primary group-hover/list:[animation-play-state:paused] group-has-focus-visible/list:[animation-play-state:paused] motion-reduce:hidden',
+                        !isInView && '[animation-play-state:paused]'
+                      )}
+                    />
+                  )}
                 </li>
               )
             })}
