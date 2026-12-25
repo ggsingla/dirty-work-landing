@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Logo from '@/components/Logo'
 import { BRAND } from '@/constant/brand'
 import { Button } from '@/components/ui/button'
-import { Menu } from 'lucide-react'
+import { MapPin, Menu } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { useState, useEffect } from 'react'
 
@@ -62,12 +62,12 @@ const Navbar = () => {
             ))}
           </div>
           <div className="flex items-center gap-4">
-            <Button
-              variant="ghost"
-              className={`text-sm font-medium ${scrolled ? '' : 'hover:bg-primary-foreground/10 hover:text-primary-foreground'}`}
+            <p
+              className={`hidden items-center gap-1.5 text-sm font-medium whitespace-nowrap lg:flex ${scrolled ? 'text-muted-foreground' : ''}`}
             >
-              Sign in
-            </Button>
+              <MapPin aria-hidden="true" className="h-4 w-4" />
+              Austin &amp; Houston
+            </p>
             <Button
               className={`text-sm font-medium ${scrolled ? '' : 'bg-background text-foreground hover:bg-card'}`}
             >
@@ -110,9 +110,10 @@ const Navbar = () => {
                 </div>
 
                 <div className="flex flex-col gap-3 pt-4 mt-auto">
-                  <Button variant="outline" className="w-full">
-                    Sign in
-                  </Button>
+                  <p className="flex items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground">
+                    <MapPin aria-hidden="true" className="h-4 w-4" />
+                    Austin &amp; Houston
+                  </p>
                   <Button className="w-full">
                     Schedule a pickup
                   </Button>
