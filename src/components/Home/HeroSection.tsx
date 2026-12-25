@@ -4,6 +4,7 @@ import { BRAND } from '@/constant/brand'
 import { cn } from '@/lib/utils'
 import { ArrowRight, CalendarDays, Check, Star } from 'lucide-react'
 import styles from './HeroSection.module.css'
+import HeroVan from './HeroVan'
 
 const benefits = [
   'First 20 lbs included',
@@ -75,17 +76,7 @@ const HeroSection = () => {
               preload
               className={styles.customer}
             />
-            <div className={styles.van}>
-              <Image
-                src="/hero/delivery-van.webp"
-                alt={`${BRAND.name} van`}
-                width={1809}
-                height={1155}
-                sizes="(width < 768px) 85vw, 61vw"
-                loading="eager"
-                className="w-full"
-              />
-            </div>
+            <HeroVan />
             <Image
               src="/hero/towels.webp"
               alt=""
