@@ -13,7 +13,6 @@ import styles from './MembershipCardHighlight.module.css'
 
 const signature = Mrs_Saint_Delafield({ weight: '400', subsets: ['latin'], preload: false })
 
-/** `short` replaces the text below desktop, where the letter is trimmed to the essentials. */
 const memberBenefits = [
   { text: '$10 off every pickup', highlight: true },
   { text: 'First 20 lbs included, every time', short: 'First 20 lbs included' },

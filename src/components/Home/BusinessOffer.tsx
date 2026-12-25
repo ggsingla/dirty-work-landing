@@ -8,7 +8,6 @@ const BENEFITS = [
   { title: 'Eco-friendly cleaning', detail: 'Safe for sensitive skin' }
 ]
 
-/** The call to action that closes the business card. */
 const BusinessOffer = () => {
   return (
     <div className="mt-3 grid gap-6 rounded-[18px] bg-primary px-5 py-6 text-primary-foreground md:mt-5 md:grid-cols-[1fr_auto] md:items-center md:rounded-[22px] md:p-8 xl:grid-cols-[auto_1fr_auto] xl:gap-12 lg:px-10">

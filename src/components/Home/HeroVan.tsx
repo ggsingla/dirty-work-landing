@@ -6,13 +6,12 @@ import { BRAND } from '@/constant/brand'
 import { cn } from '@/lib/utils'
 import styles from './HeroSection.module.css'
 
-/** Replays the braking tilt from the van's arrival. Ignored while the van is still moving. */
 const brakeAgain = ({ currentTarget: van }: MouseEvent<HTMLDivElement>) => {
   const image = van.querySelector('img')
   if (!image || van.getAnimations({ subtree: true }).length) return
 
   image.style.animation = 'none'
-  void image.offsetWidth // Lets the browser register the reset, so the animation starts over
+  void image.offsetWidth // Forces a reflow so the animation restarts
   image.style.animation = ''
   image.style.animationDelay = '0s'
 }

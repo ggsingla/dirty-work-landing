@@ -7,12 +7,10 @@ import styles from './Footer.module.css'
 
 const WORDS = BRAND.name.toUpperCase().split(' ')
 
-// Letters that move on their own lose the font's pair spacing. Only this pair needs it back.
 const KERNING: Record<string, string> = { WO: '-0.024em' }
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
-/** Fills the layer with bubbles that float up, pop, and start again. Returns the clean-up. */
 function startBubbles(stage: HTMLElement, layer: HTMLElement) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   const floating = new Set<HTMLElement>()
@@ -22,10 +20,8 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
   const add = (x: number, y: number, size: number, path: { climb: number; time: number; delay: number; beat: number; drift: number; opacity: number }) => {
     const bubble = document.createElement('span')
     bubble.className = styles.bubble
-    // Without motion they simply hang where they would have been
     const bottom = still ? (path.climb * -path.delay) / path.time + y : y - 0.3
     bubble.style.cssText = `left:calc(50% + ${x}em);bottom:${bottom}em;opacity:${path.opacity};--size:${size}em;--climb:${path.climb}em;--time:${path.time}s;--delay:${path.delay}s;--beat:${path.beat}s;--drift:${path.drift}em`
-    // Only the climb ever ends. A cluster pops one after another, not all at once.
     bubble.addEventListener('animationend', () => {
       setTimeout(() => floating.has(bubble) && pop(bubble), random(0, 320))
     })
@@ -60,12 +56,10 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
         drift: random(0.02, 0.07),
         opacity: random(0.75, 1),
       }
-      // Golden-ratio steps spread them evenly without a visible pattern
       const x = half * (((i * 0.618034) % 1) * 2 - 1)
       const size = 0.06 + 0.27 * Math.random() ** 2
       add(x, 0, size, path)
       if (i % 3 > 0) continue
-      // Some travel as a cluster, pressed into each other
       const friends = 1 + Math.round(Math.random() * 2)
       let angle = random(0, 6)
       for (let k = 0; k < friends; k++) {
@@ -112,7 +106,6 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
       : bubble.animate({ scale: 1.28, opacity: 0 }, { duration: 130, easing: 'ease-out' })
     burst.onfinish = () => {
       bubble.style.visibility = 'hidden'
-      // A new one sets off from the bottom a little later
       setTimeout(() => {
         if (!bubble.isConnected) return
         bubble.style.visibility = ''
@@ -128,7 +121,6 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
     if (!still) splash(box.x + box.width / 2 - origin.x, box.y + box.height / 2 - origin.y, box.width)
   }
 
-  /** The bubble under the pointer. `slack` gives tiny ones a finger-sized target. */
   const bubbleAt = (event: PointerEvent, slack: number) => {
     let nearest: HTMLElement | undefined
     let best = slack
@@ -152,13 +144,11 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
     if (event.pointerType !== 'touch') stage.classList.toggle(styles.overBubble, !!bubbleAt(event, 5))
   }
 
-  // Runs once right away, then whenever the width changes
   const resize = new ResizeObserver(() => {
     if (stage.clientWidth === width) return
     width = stage.clientWidth
     fill()
   })
-  // Nothing drifts or pops while the footer is out of sight
   const sight = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     setRunning()
@@ -178,7 +168,6 @@ function startBubbles(stage: HTMLElement, layer: HTMLElement) {
   }
 }
 
-/** Lets the letters spring up the first time they come into view. Returns the clean-up. */
 function raiseNameOnce(stage: HTMLElement) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
   stage.classList.add(styles.waiting)

@@ -22,7 +22,7 @@ const EVERY_WASH = [
   `First ${INCLUDED_WEIGHT} lbs`
 ]
 
-// The slider's 20px thumb stays inside the track, so marks shift by up to half its width to line up with it
+// Offsets for the slider's 20px thumb, which stays inside the track
 const markPosition = (weight: number) => {
   const progress = (weight - MIN_WEIGHT) / (MAX_WEIGHT - MIN_WEIGHT)
   return `calc(${progress * 100}% + ${10 - progress * 20}px)`
@@ -36,14 +36,12 @@ const Pricing = () => {
 
   const breakdown = (basePrice: number) => [
     { label: `First ${INCLUDED_WEIGHT} lbs`, price: basePrice },
-    // Always there, so the cards keep their height while sliding
     { label: extraWeight ? `${extraWeight} lbs extra` : 'Extra weight', price: extraCharge }
   ]
 
   return (
     <section id="pricing" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
       <div className="rounded-[28px] bg-card p-3 shadow-xl ring-1 shadow-foreground/5 ring-border/70 md:rounded-[36px] md:p-5">
-        {/* The basket sits right above the slider on phones, so both stay in view while sliding */}
         <div className="grid lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
           <div className="px-3 pt-5 lg:px-0 lg:pt-7">
             <h2 className="text-3xl leading-[1.1] font-bold text-balance md:text-4xl md:leading-[1.1] lg:text-[2.75rem]">
@@ -112,7 +110,6 @@ const Pricing = () => {
           </div>
         </div>
 
-        {/* As wide as the panel, so it shares its edges with the basket and the cards above */}
         <div className="mt-3 rounded-[18px] bg-accent/60 p-[18px] md:mt-5 md:rounded-[22px] md:px-6 md:py-5 min-[1100px]:flex min-[1100px]:items-center min-[1100px]:justify-between min-[1100px]:gap-8">
           <h3 className="text-lg font-semibold whitespace-nowrap">Every wash includes</h3>
           <ul className="mt-2.5 grid gap-x-5 gap-y-2 sm:grid-cols-2 lg:flex lg:justify-between lg:gap-4 min-[1100px]:mt-0 min-[1100px]:max-w-[800px] min-[1100px]:flex-1">

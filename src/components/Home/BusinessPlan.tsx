@@ -47,7 +47,6 @@ const BUSINESS_TYPES = [
 
 const BusinessPlan = () => {
   const [selected, setSelected] = useState(BUSINESS_TYPES[0].id)
-  // The types take turns until someone picks one, and only while the section is on screen
   const [isAutoplaying, setIsAutoplaying] = useState(true)
   const [isInView, setIsInView] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -69,7 +68,6 @@ const BusinessPlan = () => {
     <section id="business" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
       <div className="rounded-[28px] bg-card p-3 shadow-xl ring-1 shadow-foreground/5 ring-border/70 md:rounded-[36px] md:p-5">
         <div ref={panelRef} className="grid gap-2 lg:grid-cols-2 lg:gap-0">
-          {/* Every photo is stacked here, so switching between them is a crossfade */}
           <div className="relative aspect-4/3 overflow-hidden rounded-[18px] bg-muted md:aspect-16/10 md:rounded-[22px] lg:order-2 lg:aspect-auto lg:min-h-[540px]">
             {BUSINESS_TYPES.map((type) => (
               <Image
@@ -140,7 +138,6 @@ const BusinessPlan = () => {
                         <p className="min-h-[calc(3lh+1rem)] pb-4 pl-[58px] text-balance text-foreground/80 min-[360px]:min-h-[calc(2lh+1rem)] md:min-h-0 lg:min-h-[calc(2lh+1rem)]">{type.description}</p>
                       </div>
                     </div>
-                    {/* Fills up while this type is showing, then hands over to the next. Pointing at the list pauses it. */}
                     {isSelected && isAutoplaying && (
                       <span
                         aria-hidden="true"

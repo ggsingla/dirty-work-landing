@@ -1,14 +1,11 @@
-/* A letter standing up out of a page-wide envelope. */
 .club {
   position: relative;
   isolation: isolate;
   overflow-x: clip;
   margin-top: clamp(84px, 9vw, 130px);
-  /* The letter starts above the section, so links to it stop early enough to clear the navbar */
   scroll-margin-top: calc(4rem + clamp(56px, 6vw, 88px) + 1.5rem);
 }
 
-/* The inside of the envelope: the hero's curve, darkest where the envelope opens. */
 .club::before {
   --deep: hsl(var(--foreground));
   content: '';
@@ -42,7 +39,6 @@
 }
 
 .heading {
-  /* Three short lines, so it sits beside the stamp */
   max-width: 5.6em;
   margin-bottom: 16px;
   font-size: clamp(40px, 5.7vw, 76px);
@@ -65,7 +61,6 @@
   letter-spacing: -0.03em;
 }
 
-/* The card is sized in Tailwind's spacing and text steps, so scaling those scales all of it. */
 .card {
   --k: 1;
   --spacing: calc(0.25rem * var(--k));
@@ -75,7 +70,6 @@
   --text-lg: calc(1.125rem * var(--k));
   --text-2xl: calc(1.5rem * var(--k));
   --radius-xl: calc(0.75rem * var(--k));
-  /* Pokes out past both edges of the letter on phones */
   margin: 18px -26px 16px;
 }
 
@@ -85,7 +79,6 @@
     0 calc(1.5rem * var(--k)) calc(2.4rem * var(--k)) calc(-0.7rem * var(--k)) hsl(var(--foreground) / 0.6);
 }
 
-/* Shine that follows the mouse. It's painted on each face, not over the card, so it turns with the flip. */
 .glare {
   position: absolute;
   inset: 0;
@@ -98,7 +91,6 @@
   transition: opacity 0.6s;
 }
 
-/* The back is mirrored, so its shine is too */
 .glareBack {
   --glare-flip: calc(100% - var(--glare-x, 50%));
   background: radial-gradient(
@@ -114,7 +106,6 @@
   }
 }
 
-/* The card turns a little, once, to show it has a back. */
 .peek {
   animation: peek 1.3s 0.5s cubic-bezier(0.45, 0, 0.3, 1);
 }
@@ -137,11 +128,9 @@
   background: hsl(var(--primary));
 }
 
-/* The envelope's open edge: high at the sides, dipping in the middle. Overlaps by 3px so no seam shows. */
 .lip {
   position: absolute;
   bottom: calc(100% - 3px);
-  /* Runs past the screen's edges, so its own shadow never shows there as a line */
   left: -8px;
   width: calc(100% + 16px);
   height: clamp(44px, 8vw, 120px);
@@ -186,7 +175,6 @@
   }
 }
 
-/* Room for the card beside the text */
 @media (width >= 1024px) {
   .letter {
     width: min(100% - 48px, 1060px);

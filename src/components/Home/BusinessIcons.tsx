@@ -1,9 +1,5 @@
 import type { ReactNode, SVGProps } from 'react'
 
-/**
- * Filled versions of Lucide's coffee, flower-2, dumbbell and hand-heart.
- * Shapes take the text color. Gaps inside them are drawn in `--cut`, which should match what is behind the icon.
- */
 const FilledIcon = ({ children, ...props }: SVGProps<SVGSVGElement> & { children: ReactNode }) => (
   <svg
     viewBox="0 0 24 24"

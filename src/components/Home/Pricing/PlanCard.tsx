@@ -9,11 +9,9 @@ type PlanCardProps = {
   perk: string
   action: string
   badge?: string
-  /** The plan we'd rather sell: solid green. */
   featured?: boolean
 }
 
-/** Price beside the name on phones, under it from 640px up. */
 const PlanCard = ({ name, price, terms, breakdown, perk, action, badge, featured }: PlanCardProps) => {
   return (
     <div

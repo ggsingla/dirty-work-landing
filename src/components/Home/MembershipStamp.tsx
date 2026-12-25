@@ -2,11 +2,9 @@ import { LogoMark } from '@/components/Logo'
 
 const POSTMARK_WAVES = [56, 68, 80, 92]
 
-/** The postage stamp and postmark in the corner of the membership letter. */
 const MembershipStamp = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 256 156" aria-hidden="true" className={className}>
     <defs>
-      {/* Bites round holes out of the paper's edge */}
       <mask id="stamp-perforation">
         <rect
           x="140"

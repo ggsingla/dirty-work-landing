@@ -19,7 +19,6 @@ const COLUMNS: { title: string; wide?: boolean; items: { name: string; href?: st
   },
   {
     title: 'Programs',
-    // Two short links: on phones they run across, below the two longer columns
     wide: true,
     items: [
       { name: BRAND.membership, href: '#membership' },
@@ -28,7 +27,6 @@ const COLUMNS: { title: string; wide?: boolean; items: { name: string; href?: st
   },
   {
     title: 'Legal',
-    // Placeholders: this is a concept site, so these pages don't exist yet
     items: [{ name: 'Privacy policy' }, { name: 'Terms of service' }, { name: 'Pricing policy' }],
   },
 ]

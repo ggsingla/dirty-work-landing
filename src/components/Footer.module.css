@@ -1,16 +1,13 @@
 .footer {
   --cream: hsl(var(--background));
-  --pad: 1rem; /* Same side padding as the container utility */
+  --pad: 1rem;
   container-type: inline-size;
   position: relative;
   overflow: clip;
   color: var(--cream);
-  /* Darker towards the bottom, so the glassy bubbles stand out against it */
   background: linear-gradient(hsl(var(--primary)), hsl(var(--deep)));
 }
 
-/* The big name is a faint backdrop for the bubbles. 1em is its font size, and everything in here scales from it.
-   --fit is the name's width in ems, measured for "DIRTY WORK": a new name needs new numbers here and in KERNING. */
 .stage {
   --fit: 2.93;
   --sink: 1.8em;
@@ -30,7 +27,6 @@
   cursor: pointer;
 }
 
-/* The letters stand whole on the bottom edge */
 .name {
   position: absolute;
   bottom: -0.06em;
@@ -39,14 +35,12 @@
   opacity: 0.38;
 }
 
-/* Each line melts into the dark well before its foot */
 .word {
   display: block;
   margin-left: -0.051em;
   mask: linear-gradient(#000 8%, #0009 36%, #0003 68%, #0000 94%);
 }
 
-/* On two lines, the first word is set a touch larger to end level with the second */
 .word:first-child {
   font-size: 1.099em;
 }
@@ -59,7 +53,6 @@
   display: inline-block;
 }
 
-/* The letters wait below the edge, then spring up once */
 .waiting .letter {
   transform: translateY(var(--sink));
 }
@@ -92,7 +85,6 @@
   background: var(--cream);
 }
 
-/* Each bubble rises from below the edge, swaying on its own beat. Where its climb ends, the script pops it. */
 @media (prefers-reduced-motion: no-preference) {
   .bubble {
     animation:
@@ -121,7 +113,6 @@
   }
 }
 
-/* One line as soon as it fits at a good size */
 @media (width >= 560px) {
   .stage {
     --fit: 5.86;

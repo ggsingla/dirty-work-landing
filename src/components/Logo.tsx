@@ -11,7 +11,6 @@ const Strokes = () => (
   </>
 )
 
-/** The "dw" on its own, in the current text color. */
 export const LogoMark = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
   <svg
     {...props}
@@ -27,7 +26,7 @@ export const LogoMark = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
-/** Brand mark: "dw" finger-drawn in the grime. Keep in sync with src/app/icon.svg. */
+// Keep in sync with src/app/icon.svg
 const Logo = ({ className, inverted }: { className?: string; inverted?: boolean }) => (
   <svg viewBox="0 0 100 100" aria-hidden="true" className={cn('h-8 w-8 shrink-0', className)}>
     <rect width="100" height="100" rx="26" className={inverted ? 'fill-primary-foreground' : 'fill-primary'} />

@@ -41,13 +41,11 @@ const Navbar = () => {
         } transition-all duration-200`}
     >
       <nav className="container flex h-16 items-center">
-        {/* Logo */}
         <Link href="/" className="mr-8 flex items-center gap-2">
           <Logo inverted={!scrolled} />
           <span className="font-heading text-xl font-extrabold">{BRAND.name}</span>
         </Link>
 
-        {/* Desktop Navigation */}
         <div className="hidden md:flex md:flex-1 md:items-center md:justify-between">
           <div className="flex items-center gap-6">
             {routes.map((route) => (
@@ -76,7 +74,6 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         <div className="flex flex-1 items-center justify-end md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>

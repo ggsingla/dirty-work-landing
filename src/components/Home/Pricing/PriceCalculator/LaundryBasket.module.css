@@ -1,5 +1,3 @@
-/* A 461 x 580 scene. Clothes are placed with y = 0 at 148 down, which leaves room for the tallest pile.
-   The basket is drawn at 86%, so the clothes stay the main thing. */
 .scene {
   position: relative;
   width: min(100%, 30rem);
@@ -15,7 +13,6 @@
   height: auto;
 }
 
-/* Clothes fall in freely from above, but never show below the basket's near rim */
 .inside {
   position: absolute;
   inset: 0;
@@ -47,14 +44,12 @@
 
   .in {
     transform: translate(-50%, -50%) rotate(var(--turn));
-    /* Falls, sinks a touch into the pile, then settles */
     transition:
       transform 0.62s var(--delay)
         linear(0, 0.06 12%, 0.24 24%, 0.55 36%, 1 49%, 1.035 57%, 1.04 62%, 1.01 74%, 0.992 84%, 1),
       opacity 0.08s var(--delay);
   }
 
-  /* The first load drops in when the page loads */
   @starting-style {
     .in {
       opacity: 0;

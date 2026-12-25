@@ -5,7 +5,6 @@ import styles from './LaundryBasket.module.css'
 
 type Piece = { image: string; x: number; y: number; width: number; turn: number; overRim?: boolean }
 
-/** Bottom to top. x, y and width are in the scene's units, see LaundryBasket.module.css. */
 const PIECES: Piece[] = [
   { image: 'tee-coral', x: 290, y: 147, width: 194, turn: 9 },
   { image: 'tee-teal', x: 174, y: 153, width: 194, turn: -10 },
@@ -32,7 +31,6 @@ const PIECES: Piece[] = [
 ]
 
 const POUNDS_PER_PIECE = 5
-/** The lightest load is already a few pieces, so the basket never looks empty. */
 const FIRST_LOAD = 3
 const STAGGER_MS = 55
 
@@ -41,7 +39,6 @@ const LaundryBasket = ({ weight }: { weight: number }) => {
   const [change, setChange] = useState({ from: 0, to: count })
   if (change.to !== count) setChange({ from: change.to, to: count })
 
-  // Pieces that arrive or leave together follow each other in a quick ripple
   const delay = (index: number) => {
     const order = index < change.to ? index - change.from : change.from - 1 - index
     return Math.max(0, order) * STAGGER_MS

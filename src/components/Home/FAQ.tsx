@@ -15,7 +15,6 @@ const CARD = 'rounded-[28px] shadow-xl ring-1 shadow-foreground/5 ring-border/70
 const FAQ = () => (
   <section id="faq" className="container scroll-mt-10 py-12 md:scroll-mt-0 md:py-24">
     <div className="grid gap-3 md:gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-start">
-      {/* On desktop the height matches the questions card while its first answer is open */}
       <div
         className={cn(
           CARD,
@@ -51,7 +50,6 @@ const FAQ = () => (
           </ul>
         </div>
 
-        {/* The picture is a little taller than its box, so it runs off the bottom edge of the card */}
         <div className="relative mt-2 -mr-2 ml-auto aspect-[488/560] w-[220px] md:mt-5 md:mr-0 md:w-[264px] lg:absolute lg:right-7 lg:bottom-0 lg:mt-0 lg:w-60 min-[1180px]:right-9 min-[1180px]:w-[276px]">
           <Image
             src="/faq/customer.webp"
@@ -61,7 +59,6 @@ const FAQ = () => (
             sizes="276px"
             className="w-full"
           />
-          {/* Sits above his hand, level with his face. Only wraps on the narrowest phones */}
           <p className="absolute top-[19%] right-[calc(57%+9px)] rounded-2xl border border-card/80 bg-linear-to-br from-card/60 to-card/35 px-3.5 py-2 font-heading leading-tight font-semibold whitespace-nowrap shadow-lg shadow-foreground/10 backdrop-blur-md after:absolute after:top-1/2 after:-right-2.5 after:-translate-y-1/2 after:border-y-8 after:border-l-[9px] after:border-y-transparent after:border-l-card/70 min-[1180px]:top-[23%] min-[1180px]:px-4 min-[1180px]:text-lg min-[1180px]:leading-tight">
             Asking for <br className="min-[360px]:hidden" />a friend.
           </p>

@@ -15,7 +15,7 @@ const MIN_WEIGHT = 5
 const MAX_WEIGHT = 100
 const WEIGHT_MARKS = [MIN_WEIGHT, 20, 40, 60, 80, MAX_WEIGHT]
 
-// The slider's 20px thumb stays inside the track, so marks shift by up to half its width to line up with it
+// Offsets for the slider's 20px thumb, which stays inside the track
 const markPosition = (weight: number) => {
   const progress = (weight - MIN_WEIGHT) / (MAX_WEIGHT - MIN_WEIGHT)
   return `calc(${progress * 100}% + ${10 - progress * 20}px)`
@@ -40,7 +40,6 @@ const PriceCalculator = () => {
   return (
     <Card className="mt-8 border-muted-foreground/20">
       <CardContent className="p-4 sm:p-8">
-        {/* The basket sits right above the slider on phones, so both stay in view while sliding */}
         <div className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8">
           <div className="order-1 flex justify-center self-center overflow-hidden rounded-xl bg-accent/40 px-4 lg:order-none lg:row-span-2">
             <LaundryBasket weight={selectedWeight} />
@@ -54,7 +53,6 @@ const PriceCalculator = () => {
           </div>
 
           <div className="order-2 space-y-6 lg:order-none lg:space-y-8">
-            {/* Weight Display */}
             <Card className="bg-primary/5 border-primary">
               <CardContent className="text-center p-4 sm:p-8">
                 <div className="font-heading text-4xl sm:text-5xl font-bold text-primary">{selectedWeight} lbs</div>
@@ -67,7 +65,6 @@ const PriceCalculator = () => {
               </CardContent>
             </Card>
 
-            {/* Weight Selector */}
             <div className="space-y-4">
               <label className="block font-medium">Slide to match your pile:</label>
               <div className="space-y-3">

@@ -35,7 +35,6 @@ const AccordionTrigger = React.forwardRef<
     >
       {children}
       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-primary transition-colors group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
-        {/* The upright bar turns flat, so the plus becomes a minus */}
         <Plus
           className="size-4 [&>path:last-child]:origin-center [&>path:last-child]:transition-transform [&>path:last-child]:duration-200 group-data-[state=open]:[&>path:last-child]:rotate-90"
           strokeWidth={2.5}

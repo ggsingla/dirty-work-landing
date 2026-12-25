@@ -13,7 +13,6 @@ const BucketSlider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
   BucketSliderProps
 >(({ className, showSteps = true, stepLabels = [], value = [0], min = 0, max = 100, ...props }, ref) => {
-  // Default step labels if none provided
   const defaultStepLabels = [
     { value: 100, label: '100 lbs' },
     { value: 75, label: '75 lbs' },
@@ -27,11 +26,9 @@ const BucketSlider = React.forwardRef<
 
   return (
     <div className="relative flex items-center h-full w-full">
-      {/* Step Indicators */}
       {showSteps && (
         <div className="absolute left-0 h-full py-5 flex flex-col justify-between pointer-events-none z-10">
           {finalStepLabels.map((step, index) => {
-            // Special handling for edge cases
             const isPassed = step.value === max
               ? currentValue === max
               : step.value === min
@@ -74,10 +71,9 @@ const BucketSlider = React.forwardRef<
           </div>
         </div>
 
-        {/* Custom Thumb: Pin with circle cap */}
         <SliderPrimitive.Thumb className="relative flex left-16 items-center active:scale-105 transition-all shadow-xl">
-          <div className="h-1 w-32 bg-yellow-400 ring-1 ring-yellow-500 rounded-full" /> {/* Pin stem */}
-          <div className="absolute -right-2 h-5 w-5 rounded-full ring-1 ring-yellow-500 bg-yellow-400 shadow-md" /> {/* Pin head */}
+          <div className="h-1 w-32 bg-yellow-400 ring-1 ring-yellow-500 rounded-full" />
+          <div className="absolute -right-2 h-5 w-5 rounded-full ring-1 ring-yellow-500 bg-yellow-400 shadow-md" />
         </SliderPrimitive.Thumb>
       </SliderPrimitive.Root>
     </div>
