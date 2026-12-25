@@ -1,7 +1,9 @@
 'use client'
 
 import Image from 'next/image'
+import { Clock } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 
 const steps = [
   {
@@ -19,14 +21,15 @@ const steps = [
   {
     title: 'We do the dirty work',
     description: 'Everything gets washed, dried and folded. Yes, even the fitted sheet.',
-    image: '/steps/wash-and-fold.webp',
+    image: '/steps/wash.webp',
     alt: 'Professional laundry care'
   },
   {
     title: 'Get it back',
-    description: 'Clean clothes at your door about 4 hours later. Putting them away is on you.',
-    image: '/steps/delivery.webp',
-    alt: 'Fresh laundry delivery'
+    description: 'Clean clothes, back at your door. Putting them away is on you.',
+    image: '/hero/delivery-van.webp',
+    alt: 'Dirty Work delivery van',
+    label: 'Less than 4 hours'
   }
 ]
 
@@ -73,8 +76,20 @@ const HowItWorks = () => {
                     alt={step.alt}
                     fill
                     sizes="(max-width: 1023px) 50vw, 25vw"
-                    className="object-contain group-hover:scale-105 transition-transform duration-300"
+                    className={cn(
+                      'object-contain group-hover:scale-105 transition-transform duration-300',
+                      step.label && 'object-bottom pt-4 sm:pt-8 md:pt-10'
+                    )}
                   />
+                  {/* Floats above the picture and points down at it */}
+                  {step.label && (
+                    <div className="absolute inset-x-0 top-0 flex justify-center md:top-2">
+                      <p className="relative flex items-center gap-1 rounded-full bg-card py-1 pr-2.5 pl-1.5 font-heading text-xs font-bold whitespace-nowrap text-primary shadow-md ring-1 ring-border after:absolute after:-bottom-1 after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-border after:bg-card motion-safe:animate-bob md:gap-1.5 md:py-1.5 md:pr-3.5 md:pl-2.5 md:text-base">
+                        <Clock aria-hidden="true" className="size-3.5 md:size-[18px]" strokeWidth={2.5} />
+                        {step.label}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Content - Will take remaining space */}

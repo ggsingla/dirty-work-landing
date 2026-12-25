@@ -38,7 +38,7 @@ const BUSINESS_BENEFITS = [
   },
   {
     text: "Same-day service",
-    highlight: "Back in about 4 hours"
+    highlight: "Back in less than 4 hours"
   },
   {
     text: "Eco-friendly cleaning",

@@ -17,8 +17,8 @@ const gabarito = Gabarito({
 })
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} - Laundry, picked up and back in about 4 hours`,
-  description: `${BRAND.tagline} Laundry picked up, washed, folded and back in about 4 hours. For homes and businesses in Austin and Houston.`,
+  title: `${BRAND.name} - Laundry, picked up and back in less than 4 hours`,
+  description: `${BRAND.tagline} Laundry picked up, washed, folded and back in less than 4 hours. For homes and businesses in Austin and Houston.`,
 };
 
 export default function RootLayout({

@@ -30,7 +30,7 @@ const HeroSection = () => {
                 Laundry pickup and delivery
               </p>
               <p className="max-w-[36ch] text-lg text-pretty">
-                We collect it, wash it, fold it and bring it back in about 4 hours.
+                We collect it, wash it, fold it and bring it back in less than 4 hours.
               </p>
             </div>
             <div className="space-y-3">

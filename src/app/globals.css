@@ -57,6 +57,13 @@
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-bob: bob 3s ease-in-out infinite;
+
+  @keyframes bob {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
 
   @keyframes accordion-down {
     from {

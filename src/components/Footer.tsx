@@ -48,7 +48,7 @@ const Footer = () => {
               <span className="font-heading text-xl font-bold">{BRAND.name}</span>
             </Link>
             <p className="text-muted-foreground">
-              {BRAND.tagline} You get your evening back, and your clothes in about 4 hours.
+              {BRAND.tagline} You get your evening back, and your clothes in less than 4 hours.
             </p>
           </div>
 

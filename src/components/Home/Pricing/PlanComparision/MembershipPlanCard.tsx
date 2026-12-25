@@ -9,7 +9,7 @@ import React from 'react'
 
 const membershipFeatures = [
   { text: 'Same-day service', available: true },
-  { text: 'Back in about 4 hours', available: true },
+  { text: 'Back in less than 4 hours', available: true },
   { text: 'Free pickup & delivery', available: true },
   { text: 'First 20 lbs included', available: true },
   { text: '$25 per pickup', available: true },
