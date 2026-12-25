@@ -28,6 +28,7 @@ const Navbar = () => {
       }
     }
 
+    handleScroll()
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -35,14 +36,14 @@ const Navbar = () => {
   return (
     <header
       className={`sticky top-0 z-50 w-full border-b ${scrolled
-        ? 'border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60'
-        : 'border-transparent bg-background'
+        ? 'border-border/40 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/90'
+        : 'border-transparent bg-primary text-primary-foreground'
         } transition-all duration-200`}
     >
       <nav className="container flex h-16 items-center">
         {/* Logo */}
         <Link href="/" className="mr-8 flex items-center gap-2">
-          <Logo />
+          <Logo inverted={!scrolled} />
           <span className="font-heading text-xl font-extrabold">{BRAND.name}</span>
         </Link>
 
@@ -53,17 +54,23 @@ const Navbar = () => {
               <Link
                 key={route.name}
                 href={route.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                className={`text-sm font-medium transition-colors ${scrolled ? 'text-muted-foreground hover:text-primary' : 'text-primary-foreground hover:text-primary-foreground/80'
+                  }`}
               >
                 {route.name}
               </Link>
             ))}
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" className="text-sm font-medium">
+            <Button
+              variant="ghost"
+              className={`text-sm font-medium ${scrolled ? '' : 'hover:bg-primary-foreground/10 hover:text-primary-foreground'}`}
+            >
               Sign in
             </Button>
-            <Button className="text-sm font-medium group">
+            <Button
+              className={`text-sm font-medium ${scrolled ? '' : 'bg-background text-foreground hover:bg-card'}`}
+            >
               Schedule a pickup
             </Button>
           </div>
@@ -73,7 +80,11 @@ const Navbar = () => {
         <div className="flex flex-1 items-center justify-end md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="shrink-0">
+              <Button
+                variant="ghost"
+                size="icon"
+                className={`shrink-0 ${scrolled ? '' : 'hover:bg-primary-foreground/10 hover:text-primary-foreground'}`}
+              >
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Open menu</span>
               </Button>

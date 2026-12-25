@@ -32,4 +32,5 @@ These appear in several components and in `src/constant/faq.json`, so change the
 
 - Sections use `scroll-mt-10 py-12 md:scroll-mt-0 md:py-24`. The scroll margin keeps headings clear of the sticky navbar when a link jumps to them.
 - Card grids stay two per row on phones, with smaller padding, icons and text.
+- The hero is layered cut-outs from `public/hero`, positioned and animated in `HeroSection.module.css`. The navbar is green at the top of the page to join it, cream once scrolled.
 - Page sections go in `src/components/Home`, shadcn/ui components in `src/components/ui`.

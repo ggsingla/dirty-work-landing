@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils'
 
 /** Brand mark: "dw" finger-drawn in the grime. Keep in sync with src/app/icon.svg. */
-const Logo = ({ className }: { className?: string }) => (
+const Logo = ({ className, inverted }: { className?: string; inverted?: boolean }) => (
   <svg viewBox="0 0 100 100" aria-hidden="true" className={cn('h-8 w-8 shrink-0', className)}>
-    <rect width="100" height="100" rx="26" className="fill-primary" />
+    <rect width="100" height="100" rx="26" className={inverted ? 'fill-primary-foreground' : 'fill-primary'} />
     <g
       transform="translate(10.400 8.400) scale(.8)"
-      className="stroke-primary-foreground"
+      className={inverted ? 'stroke-primary' : 'stroke-primary-foreground'}
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
