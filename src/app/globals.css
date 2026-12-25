@@ -142,6 +142,7 @@
     --highlight-foreground: 162 47% 11%;
     --sky: 198 49% 91%; /* Pale sky behind the hero scene */
     --meadow: 154 52% 48%; /* Bright green at the top of the membership envelope */
+    --deep: 163 74% 7%; /* Where the footer's green ends up at the bottom */
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 44 28% 86%;
@@ -170,6 +171,7 @@
     --highlight-foreground: 162 47% 11%;
     --sky: 198 25% 22%;
     --meadow: 154 45% 40%;
+    --deep: 163 74% 4%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
     --border: 160 20% 22%;

@@ -1,10 +1,14 @@
 'use client'
 
 import Link from 'next/link'
+import { MapPin } from 'lucide-react'
+import FooterBubbles from '@/components/FooterBubbles'
 import Logo from '@/components/Logo'
 import { BRAND } from '@/constant/brand'
+import { cn } from '@/lib/utils'
+import styles from './Footer.module.css'
 
-const COLUMNS: { title: string; items: { name: string; href?: string }[] }[] = [
+const COLUMNS: { title: string; wide?: boolean; items: { name: string; href?: string }[] }[] = [
   {
     title: 'The service',
     items: [
@@ -14,57 +18,49 @@ const COLUMNS: { title: string; items: { name: string; href?: string }[] }[] = [
     ],
   },
   {
-    title: 'Good company',
+    title: 'Programs',
+    // Two short links: on phones they run across, below the two longer columns
+    wide: true,
     items: [
       { name: BRAND.membership, href: '#membership' },
       { name: 'For business', href: '#business' },
     ],
   },
   {
-    title: 'Say hello',
-    items: [
-      { name: 'Email us', href: `mailto:${BRAND.email}` },
-      { name: 'Call or text', href: `tel:${BRAND.phone}` },
-    ],
-  },
-  {
-    title: 'Where we wash',
-    items: [{ name: 'Austin' }, { name: 'Houston' }],
+    title: 'Legal',
+    // Placeholders: this is a concept site, so these pages don't exist yet
+    items: [{ name: 'Privacy policy' }, { name: 'Terms of service' }, { name: 'Pricing policy' }],
   },
 ]
 
-// Placeholders: this is a concept site, so the legal pages themselves don't exist yet
-const LEGAL = ['Privacy Policy', 'Terms of Service', 'Pricing Policy']
-
 const Footer = () => {
   return (
-    <footer className="border-t border-border bg-secondary">
-      <div className="container py-10 lg:py-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
-          {/* Brand Section */}
-          <div className="col-span-2 space-y-3 md:col-span-4 lg:col-span-1 lg:space-y-6">
-            <Link href="/" className="flex w-fit items-center gap-2">
-              <Logo className="h-10 w-10" />
-              <span className="font-heading text-xl font-bold">{BRAND.name}</span>
+    <footer className={styles.footer}>
+      <div className="container pt-9 md:pt-12 lg:pt-14">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-[minmax(0,1fr)_repeat(3,auto)] md:gap-x-[clamp(36px,5vw,72px)]">
+          <div className="max-md:col-span-2">
+            <Link href="/" className="flex w-fit items-center gap-2.5 rounded-md outline-offset-3 focus-visible:outline-2">
+              <Logo inverted className="h-10 w-10" />
+              <span className="font-heading text-xl leading-none font-bold">{BRAND.name}</span>
             </Link>
-            <p className="text-muted-foreground">
-              {BRAND.tagline} You get your evening back, and your clothes in less than 4 hours.
+            <p className="mt-2.5 text-pretty text-background/80 md:mt-3.5 md:max-w-[19em]">
+              {BRAND.tagline} You get your clothes back in less than 4 hours.
             </p>
           </div>
 
-          {COLUMNS.map((column) => (
-            <div key={column.title} className="space-y-2 lg:space-y-4">
-              <h3 className="text-base font-semibold lg:text-lg">{column.title}</h3>
-              <ul className="text-muted-foreground lg:space-y-1">
-                {column.items.map((item) => (
-                  <li key={item.name}>
-                    {item.href ? (
-                      <a href={item.href} className="inline-block py-1 hover:text-primary transition-colors">
-                        {item.name}
-                      </a>
-                    ) : (
-                      <span className="inline-block py-1">{item.name}</span>
-                    )}
+          {COLUMNS.map(({ title, wide, items }) => (
+            <div key={title} className={cn(wide && 'max-md:order-1 max-md:col-span-2')}>
+              <h3 className="mb-1 leading-[1.3] font-semibold">{title}</h3>
+              <ul className={cn('text-[15px] leading-[22px] text-background/80', wide && 'max-md:grid max-md:grid-cols-2 max-md:gap-x-4')}>
+                {items.map(({ name, href }) => (
+                  <li key={name}>
+                    <a
+                      href={href ?? '#'}
+                      onClick={href ? undefined : (event) => event.preventDefault()}
+                      className="inline-block rounded-md py-[3px] underline decoration-transparent underline-offset-4 outline-offset-3 transition-colors hover:text-background hover:decoration-current focus-visible:outline-2"
+                    >
+                      {name}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -72,24 +68,17 @@ const Footer = () => {
           ))}
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col items-center gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:justify-between lg:mt-16">
-          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 sm:order-last">
-            {LEGAL.map((name) => (
-              <li key={name}>
-                <a
-                  href="#"
-                  onClick={(event) => event.preventDefault()}
-                  className="inline-block py-1 hover:text-primary transition-colors"
-                >
-                  {name}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p>© {new Date().getFullYear()} {BRAND.name}</p>
+        <div className="mt-5 flex justify-between gap-4 border-t border-background/20 pt-3 text-[13px] leading-[22px] md:mt-7">
+          <p className="text-background/60">© {new Date().getFullYear()} {BRAND.name}</p>
+          <p className="flex items-center gap-1.5 text-background/80">
+            <MapPin className="size-[15px]" aria-hidden="true" />
+            <span>Austin</span>
+            <span className="ml-1 border-l border-background/40 pl-2.5 leading-[14px]">Houston</span>
+          </p>
         </div>
       </div>
+
+      <FooterBubbles />
     </footer>
   )
 }

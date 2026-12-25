@@ -1,0 +1,155 @@
+.footer {
+  --cream: hsl(var(--background));
+  --pad: 1rem; /* Same side padding as the container utility */
+  container-type: inline-size;
+  position: relative;
+  overflow: clip;
+  color: var(--cream);
+  /* Darker towards the bottom, so the glassy bubbles stand out against it */
+  background: linear-gradient(hsl(var(--primary)), hsl(var(--deep)));
+}
+
+/* The big name is a faint backdrop for the bubbles. 1em is its font size, and everything in here scales from it.
+   --fit is the name's width in ems, measured for "DIRTY WORK": a new name needs new numbers here and in KERNING. */
+.stage {
+  --fit: 2.93;
+  --sink: 1.8em;
+  --width: calc(min(100cqw, 80rem) - 2 * var(--pad));
+  position: relative;
+  height: 1.74em;
+  margin-top: 10px;
+  font-size: calc(var(--width) / var(--fit));
+  font-weight: 800;
+  line-height: 0.8;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.overBubble {
+  cursor: pointer;
+}
+
+/* The letters stand whole on the bottom edge */
+.name {
+  position: absolute;
+  bottom: -0.06em;
+  left: calc(50% - var(--width) / 2);
+  white-space: nowrap;
+  opacity: 0.38;
+}
+
+/* Each line melts into the dark well before its foot */
+.word {
+  display: block;
+  margin-left: -0.051em;
+  mask: linear-gradient(#000 8%, #0009 36%, #0003 68%, #0000 94%);
+}
+
+/* On two lines, the first word is set a touch larger to end level with the second */
+.word:first-child {
+  font-size: 1.099em;
+}
+
+.word + .word {
+  margin-left: -0.008em;
+}
+
+.letter {
+  display: inline-block;
+}
+
+/* The letters wait below the edge, then spring up once */
+.waiting .letter {
+  transform: translateY(var(--sink));
+}
+
+.rising .letter {
+  transition: transform 1s cubic-bezier(0.22, 1.28, 0.36, 1) calc(var(--i) * 55ms);
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble,
+.droplet {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  will-change: transform;
+}
+
+.bubble {
+  background: url('/footer/bubble.webp') center / 100%;
+}
+
+.droplet {
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+/* Each bubble rises from below the edge, swaying on its own beat. Where its climb ends, the script pops it. */
+@media (prefers-reduced-motion: no-preference) {
+  .bubble {
+    animation:
+      rise var(--time) linear var(--delay) both,
+      sway var(--beat) ease-in-out var(--delay) infinite alternate;
+  }
+
+  .waiting .bubble {
+    animation-play-state: paused;
+    visibility: hidden;
+  }
+}
+
+@keyframes rise {
+  to {
+    translate: 0 calc(var(--climb) * -1);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--drift) * -1));
+  }
+  to {
+    transform: translateX(var(--drift));
+  }
+}
+
+/* One line as soon as it fits at a good size */
+@media (width >= 560px) {
+  .stage {
+    --fit: 5.86;
+    --sink: 1em;
+    height: 0.93em;
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  .word:first-child {
+    font-size: 1em;
+  }
+
+  .word + .word {
+    margin-left: 0;
+  }
+}
+
+@media (width >= 768px) {
+  .footer {
+    --pad: 2rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .footer {
+    --pad: 3rem;
+  }
+}
