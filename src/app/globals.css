@@ -65,8 +65,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-accordion-down: accordion-down 0.28s ease;
+  --animate-accordion-up: accordion-up 0.28s ease;
   --animate-bob: bob 3s ease-in-out infinite;
   --animate-fill: fill 5s linear forwards;
 

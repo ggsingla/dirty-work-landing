@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { ChevronDown } from "lucide-react"
+import { Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -28,13 +28,20 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline text-left [&[data-state=open]>svg]:rotate-180",
+        "group flex flex-1 items-center justify-between gap-4 rounded-lg py-4 text-left text-sm font-medium transition-colors outline-offset-2 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary data-[state=open]:text-primary",
         className
       )}
       {...props}
     >
       {children}
-      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" />
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-primary transition-colors group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
+        {/* The upright bar turns flat, so the plus becomes a minus */}
+        <Plus
+          className="size-4 [&>path:last-child]:origin-center [&>path:last-child]:transition-transform [&>path:last-child]:duration-200 group-data-[state=open]:[&>path:last-child]:rotate-90"
+          strokeWidth={2.5}
+          aria-hidden
+        />
+      </span>
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ))
@@ -46,7 +53,7 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down motion-reduce:animate-none!"
     {...props}
   >
     <div className={cn("pb-4 pt-0", className)}>{children}</div>

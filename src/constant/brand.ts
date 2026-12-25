@@ -4,4 +4,5 @@ export const BRAND = {
   membership: 'Clean Hands Club',
   email: 'hello@dirtywork.example',
   phone: '+15125550142',
+  phoneDisplay: '(512) 555-0142',
 } as const
