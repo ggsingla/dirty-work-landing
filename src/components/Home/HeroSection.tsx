@@ -16,7 +16,7 @@ const HeroSection = () => {
   return (
     <section id="hero">
       <div className={cn(styles.hero, 'relative overflow-hidden text-primary-foreground')}>
-        <div className="relative z-10 pt-3">
+        <div className="relative z-10 pt-6 md:pt-8 lg:pt-10">
           <div className={cn(styles.headlineBox, 'container')}>
             <h1
               className={cn(styles.headline, 'font-extrabold leading-[0.9] tracking-[-0.035em] md:whitespace-nowrap')}
@@ -24,7 +24,7 @@ const HeroSection = () => {
               {BRAND.tagline}
             </h1>
           </div>
-          <div className="container mt-4 flex flex-col gap-5 md:mt-6 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div className="container mt-6 flex flex-col gap-5 md:mt-8 lg:mt-10 md:flex-row md:items-center md:justify-between md:gap-8">
             <div className="space-y-1">
               <p className="font-heading text-2xl font-bold md:text-[1.75rem] lg:text-3xl">
                 Laundry pickup and delivery
